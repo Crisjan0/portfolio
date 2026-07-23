@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Profile Header -->
+        <header class="header">
+            <!-- I-replace ang src gamit ang imong bag-ong transparent PNG file -->
+            <img src="images/riku.png" alt="Profile Picture" class="profile-pic">
+            <div class="header-content">
+                <h1>Crisjan Poliquit</h1>
+                <p>Junior Web Developer | Technical Analyst | Problem Solver</p>
+                <div class="header-actions">
+                    <a href="#contact" class="btn btn-dark btn-reach-out">
+                        Reach out <span class="arrow" style="font-size: 1.5em; margin-left: 8px; vertical-align: middle;">&rarr;</span>
+                    </a>
+                    <a href="#" class="btn btn-outline">View Resume</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- About Section -->
+        <section class="section grid-2 align-center">
+            <div class="about-content">
+                <h2>About</h2>
+                <p>Crisjan's experience in scalable full-stack applications focuses on robust implementation and seamless integration across diverse technical ecosystems.</p>
+                <p>He provides diverse technical support across different sectors, offering enterprise solutions, legacy system migration, and creative problem-solving tailored to each project's unique demands.</p>
+            </div>
+            
+            <!-- Animated IDE Mockup -->
+                <div class="tech-stack-visual">
+                    <div class="tech-blob tech-blob-1 floating">
+                        <div class="blob-icon laravel-gradient">
+                            <i class="fab fa-laravel"></i>
+                        </div>
+                        <div class="blob-label">Laravel</div>
+                    </div>
+                    <div class="tech-blob tech-blob-2 floating-slow">
+                        <div class="blob-icon react-gradient">
+                            <i class="fab fa-react"></i>
+                        </div>
+                        <div class="blob-label">React</div>
+                    </div>
+                    <div class="tech-blob tech-blob-3 floating-fast">
+                        <div class="blob-icon db-gradient">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="blob-label">Database Design</div>
+                    </div>
+                    <div class="connection-line-visual"></div>
+                </div>
+        </section>
+
+        <!-- Tech Stack & Experience -->
+        <section class="section grid-2">
+            <div class="tech-stack-container">
+                <h2 class="section-title">Tech Stack</h2>
+                
+                <!-- Frontend Section -->
+                <h3 class="tech-category">Frontend</h3>
+                <div class="tech-tags">
+                    <span class="tech-tag"><i class="fa-brands fa-html5" style="color: #E34F26;"></i> HTML/CSS</span>
+                    <span class="tech-tag"><i class="fa-brands fa-js" style="color: #F7DF1E;"></i> JavaScript</span>
+                    <span class="tech-tag"><i class="fa-brands fa-react" style="color: #61DAFB;"></i> React</span>
+                    <span class="tech-tag"><i class="fa-brands fa-bootstrap" style="color: #7952B3;"></i> Bootstrap</span>
+                    <span class="tech-tag"><i class="fa-brands fa-css3-alt" style="color: #06B6D4;"></i> Tailwind CSS</span>
+                </div>
+
+                <!-- Backend & Database Section -->
+                <h3 class="tech-category">Backend & Database</h3>
+                <div class="tech-tags">
+                    <span class="tech-tag"><i class="fa-brands fa-php" style="color: #777BB4;"></i> PHP</span>
+                    <span class="tech-tag"><i class="fa-brands fa-laravel" style="color: #FF2D20;"></i> Laravel</span>
+                    <span class="tech-tag"><i class="fa-brands fa-node-js" style="color: #339933;"></i> Node.js</span>
+                    <span class="tech-tag"><i class="fa-solid fa-database" style="color: #4479A1;"></i> MySQL</span>
+                    <span class="tech-tag"><i class="fa-solid fa-database" style="color: #003B57;"></i> SQLite</span>
+                </div>
+
+                <!-- Tools Section -->
+                <h3 class="tech-category">Tools</h3>
+                <div class="tech-tags">
+                    <span class="tech-tag"><i class="fa-solid fa-box-open" style="color: #885630;"></i> Composer</span>
+                    <span class="tech-tag"><i class="fa-brands fa-npm" style="color: #CB3837;"></i> npm</span>
+                    <span class="tech-tag"><i class="fa-brands fa-git-alt" style="color: #F05032;"></i> Git</span>
+                </div>
+            </div>
+            
+            <div class="experience-section">
+                <h2>Experience</h2>
+                
+                <!-- Ang unang tulo nga makita dayon -->
+                <div class="experience-item">
+                    <h3>Web Application Consultant</h3>
+                    <p>I plan and design reliable web applications, making sure the databases and systems are well-structured and connected.</p>
+                </div>
+                <div class="experience-item">
+                    <h3>IT Infrastructure Specialist</h3>
+                    <p>I manage and secure computer systems, hardware setups, and business software.</p>
+                </div>
+                <div class="experience-item">
+                    <h3>Full-Stack Systems & Applications</h3>
+                    <p>I build complete, custom web applications like inventory management and HR systems from scratch. I handle both the database logic and the user interface.</p>
+                </div>
+
+                <!-- Ang mga naka-hide (Didto sa id="more-experience") -->
+                <div id="more-experience" style="display: none;">
+                    <div class="experience-item">
+                        <h3>Database & Integration Specialist</h3>
+                        <p>I design relational databases and integrate external technologies like RFID and QR codes to make systems smarter and more efficient.</p>
+                    </div>
+                    <div class="experience-item">
+                        <h3>Agile Software Developer</h3>
+                        <p>I develop software using the Agile methodology, working in flexible stages to quickly adapt to project changes and improve system features.</p>
+                    </div>   
+                </div>
+
+                <!-- Ang View All Button -->
+                <button id="toggleExperienceBtn" class="btn btn-outline" style="margin-top: 1rem; width: 100%; text-align: center;">View All</button>
+            </div>
+        </section>
+
+        <!-- Expertise & Services -->
+        <section class="section">
+            <h2>Expertise & Services</h2>
+            <br>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Cloud Deployment</h3>
+                    <p>Assessing and implementing scalable Kubernetes clusters and full-stack application deployment pipelines.</p>
+                </div>
+                <div class="card">
+                    <h3>Network Security</h3>
+                    <p>Establishing central security measures, monitoring protocols, and robust enterprise network solutions.</p>
+                </div>
+                <div class="card">
+                    <h3>API Development</h3>
+                    <p>Creating interconnected microservices and enabling seamless data flow between decoupled architectures.</p>
+                </div>
+                <div class="card">
+                    <h3>Data Analysis</h3>
+                    <p>Designing workflows to clean, process, and extract actionable insights from large datasets.</p>
+                </div>
+                <div class="card">
+                    <h3>Multimedia Solutions</h3>
+                    <p>Providing technical support for video broadcasting, event displays, and content delivery networks.</p>
+                </div>
+                <div class="card">
+                    <h3>UX Strategy</h3>
+                    <p>Mapping complex user flows and ensuring frontend architectures meet high standards of usability.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div>
+                <h2>Let's work together</h2>
+                <p>I am always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out using the form.</p>
+            </div>
+            <div class="contact-form">
+                <!-- GI-UPDATE PARA SA FORMSUBMIT AJAX -->
+                <form id="contactForm">
+                    <!-- Gi-tangtang na nato ang Web3Forms access_key dire -->
+                    <input type="text" name="name" placeholder="Enter your full name" required>
+                    <input type="email" name="email" placeholder="Enter your email address" required>
+                    <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                    
+                    <button type="submit" id="submitBtn" class="btn btn-outline" style="color: white; border-color: white;">Send Message</button>
+                </form>
+
+                <!-- Gamay nga text para sa success/error message -->
+                <p id="resultMsg" style="color: #4ade80; display: none; margin-top: 10px;">Message sent successfully!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sakto nga pwesto sa scripts (sulod sa body) -->
+    <script>
+        const form = document.getElementById('contactForm');
+        const resultMsg = document.getElementById('resultMsg');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Pugngan ang page nga mo-reload
+
+            // Usbon ang text sa button para makabalo ang user nga nag-send pa
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+
+            // Kuhaon ang data gikan sa form
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            // GI-ILISAN ANG URL PARA MODERETSO SA IMONG EMAIL GAMIT ANG FORMSUBMIT
+            fetch('https://formsubmit.co/ajax/crisjancastro2@gmail.com', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+            .then(async (response) => {
+                if (response.ok) { // Gi-usab nako ni to response.ok para mas accurate
+                    // Pag-success og send
+                    resultMsg.style.display = 'block';
+                    resultMsg.style.color = '#4ade80'; // Green color
+                    resultMsg.textContent = 'Message sent successfully!';
+                    form.reset(); // I-clear ang form
+                } else {
+                    // Pag naay error
+                    resultMsg.style.display = 'block';
+                    resultMsg.style.color = '#f87171'; // Red color
+                    resultMsg.textContent = 'Something went wrong. Please try again.';
+                }
+            })
+            .catch((error) => {
+                console.log(error);
+                resultMsg.style.display = 'block';
+                resultMsg.style.color = '#f87171';
+                resultMsg.textContent = 'Something went wrong. Please check your connection.';
+            })
+            .finally(() => {
+                // Ibalik sa normal ang button
+                submitBtn.textContent = 'Send Message';
+                submitBtn.disabled = false;
+                
+                // I-hide ang message human sa 5 ka segundo
+                setTimeout(() => {
+                    resultMsg.style.display = 'none';
+                }, 5000);
+            });
+        });
+
+        // Toggle Experience Code
+        const toggleBtn = document.getElementById('toggleExperienceBtn');
+        const moreExp = document.getElementById('more-experience');
+
+        toggleBtn.addEventListener('click', function() {
+            if (moreExp.style.display === 'none') {
+                moreExp.style.display = 'block';
+                toggleBtn.textContent = 'View Less';
+            } else {
+                moreExp.style.display = 'none';
+                toggleBtn.textContent = 'View All';
+            }
+        });
+    </script>
+</body>
+</html>
