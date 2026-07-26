@@ -1,33 +1,4 @@
 /* =========================================
-   CUSTOM BUTTON (Reach Out)
-   ========================================= */
-.btn-reach-out {
-    display: inline-flex;
-    align-items: center;
-    transition: all 0.3s ease; /* Smooth nga pag-usab */
-    border-radius: 50px; /* Para lingin ang kilid */
-}
-
-.btn-reach-out .arrow {
-    margin-left: 8px;
-    font-size: 1.5em; /* Kani ang magpadako sa arrow. I-adjust lang ang 1.5em kung kulang pa o sobra ra. */
-    vertical-align: middle; /* Para magpabilin nga pantay ang arrow ug ang text */
-    transition: transform 0.3s ease; /* Animation para sa arrow */
-}
-
-/* Inig hover o tapad sa mouse */
-.btn-reach-out:hover {
-    background-color: #333; /* Usba ang color kung gusto nimo */
-    transform: translateY(-2px); /* Mo-alsa gamay ang button */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Mo-pilit ang shadow */
-}
-
-/* Mo-irog ang arrow padulong sa tuo inig hover */
-.btn-reach-out:hover .arrow {
-    transform: translateX(4px);
-}
-
-/* =========================================
    1. VARIABLES & BASE STYLES
    ========================================= */
 :root {
@@ -98,13 +69,12 @@ img {
 /* =========================================
    3. COMPONENTS (Buttons, Cards, Tags)
    ========================================= */
-/* Buttons */
+/* Standard Buttons */
 .btn {
     display: inline-block;
     padding: 0.6rem 1.2rem;
     font-size: 0.9rem;
     font-weight: 600;
-    border-radius: 6px;
     cursor: pointer;
     text-decoration: none;
     transition: all 0.2s ease;
@@ -129,6 +99,30 @@ img {
 
 .btn-outline:hover { 
     background-color: #f9f9f9; 
+}
+
+/* Custom Button (Reach Out) */
+.btn-reach-out {
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease; 
+}
+
+.btn-reach-out .arrow {
+    margin-left: 8px;
+    font-size: 1.5em; 
+    vertical-align: middle; 
+    transition: transform 0.3s ease; 
+}
+
+.btn-reach-out:hover {
+    background-color: #333; 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+}
+
+.btn-reach-out:hover .arrow {
+    transform: translateX(4px);
 }
 
 /* Cards (Services) */
@@ -209,7 +203,6 @@ img {
 
 .header-actions {
     display: flex;
-    gap: 1rem;
 }
 
 /* =========================================
@@ -308,7 +301,6 @@ img {
 /* =========================================
    6. TECH STACK & EXPERIENCE SECTIONS
    ========================================= */
-/* Tech Stack specifics */
 .tech-stack-container {
     text-align: center;
 }
@@ -325,7 +317,6 @@ img {
     font-weight: 600;
 }
 
-/* Experience specifics */
 .experience-item {
     margin-bottom: 1.5rem;
     padding-bottom: 1.5rem;
@@ -346,6 +337,46 @@ img {
     color: var(--text-muted);
     font-size: 0.95rem;
     margin: 0;
+}
+
+/* Scroll Containers Base Styles */
+.build-scroll-container,
+.experience-scroll-container {
+    overflow-y: auto;
+    padding-right: 15px; 
+    margin-bottom: 1rem;
+}
+
+/* Individual Heights */
+.build-scroll-container {
+    max-height: 500px;
+}
+
+.experience-scroll-container {
+    max-height: 400px; 
+}
+
+/* Shared Custom Vertical Scrollbar Styling */
+.build-scroll-container::-webkit-scrollbar,
+.experience-scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.build-scroll-container::-webkit-scrollbar-track,
+.experience-scroll-container::-webkit-scrollbar-track {
+    background: #f8f9fa; 
+    border-radius: 4px;
+}
+
+.build-scroll-container::-webkit-scrollbar-thumb,
+.experience-scroll-container::-webkit-scrollbar-thumb {
+    background: #adb5bd; 
+    border-radius: 4px;
+}
+
+.build-scroll-container::-webkit-scrollbar-thumb:hover,
+.experience-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: #6c757d; 
 }
 
 /* =========================================
@@ -458,8 +489,8 @@ footer {
         font-size: 0.8rem; 
     }
     
-    /* Re-positioning for mobile screens to look less crowded */
+    /* Re-positioning for mobile screens */
     .tech-blob-1 { top: 10%; left: 10%; }
     .tech-blob-2 { top: 35%; left: 55%; }
     .tech-blob-3 { top: 65%; left: 5%; }
-} /* <--- KANI NGA CLOSING BRACKET ANG KUWANG KANIHA */
+}
