@@ -2,12 +2,12 @@
    1. VARIABLES & BASE STYLES
    ========================================= */
 :root {
-    --bg-color: #f4f6f8;
-    --card-bg: #ffffff;
-    --text-dark: #1a1a1a;
-    --text-muted: #666666;
-    --accent-color: #000000;
-    --border-color: #e5e7eb;
+    --bg-color: #0f172a;       /* Dark slate background */
+    --card-bg: #1e293b;        /* Lighter slate para sa mga cards */
+    --text-dark: #f8fafc;      /* Puti nga text para dali basahon */
+    --text-muted: #94a3b8;     /* Grayish text para sa mga descriptions */
+    --accent-color: #3b82f6;   /* Tech Blue accent para sa buttons */
+    --border-color: #334155;   /* Dark border lines */
 }
 
 * {
@@ -46,7 +46,7 @@ img {
     background-color: var(--card-bg);
     padding: 2.5rem;
     border-radius: 12px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2); /* Gi-darken gamay ang shadow */
     margin-bottom: 3rem;
 }
 
@@ -63,7 +63,7 @@ img {
 }
 
 .align-center {
-    align-items: center; /* Vertically centers content in grids */
+    align-items: center; 
 }
 
 /* =========================================
@@ -79,6 +79,7 @@ img {
     text-decoration: none;
     transition: all 0.2s ease;
     border: none;
+    border-radius: 6px;
 }
 
 .btn-dark {
@@ -88,7 +89,7 @@ img {
 }
 
 .btn-dark:hover { 
-    background-color: #333; 
+    background-color: #2563eb; /* Medyo lighter blue inig hover */
 }
 
 .btn-outline {
@@ -98,7 +99,7 @@ img {
 }
 
 .btn-outline:hover { 
-    background-color: #f9f9f9; 
+    background-color: var(--border-color); 
 }
 
 /* Custom Button (Reach Out) */
@@ -106,6 +107,7 @@ img {
     display: inline-flex;
     align-items: center;
     transition: all 0.3s ease; 
+    border-radius: 50px;
 }
 
 .btn-reach-out .arrow {
@@ -116,9 +118,8 @@ img {
 }
 
 .btn-reach-out:hover {
-    background-color: #333; 
     transform: translateY(-2px); 
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4); /* Blue shadow para mo-pop sa dark mode */
 }
 
 .btn-reach-out:hover .arrow {
@@ -143,7 +144,7 @@ img {
     margin: 0; 
 }
 
-/* Tech Tags */
+/* Tech Tags - Gi-update para sa Dark Mode */
 .tech-tags {
     display: flex;
     flex-wrap: wrap;
@@ -155,27 +156,26 @@ img {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background-color: #ffffff;
-    color: #4a5568;
+    background-color: var(--bg-color); /* Gi-ilisdan gikan sa puti */
+    color: var(--text-dark); /* Puti nga text */
     padding: 10px 16px;
     border-radius: 50px;
     font-size: 0.9rem;
     font-weight: 500;
     border: 1px solid var(--border-color);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     transition: all 0.3s ease;
     cursor: default;
 }
 
 .tech-tag:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
-    border-color: #cbd5e1;
-    color: #1a202c;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    border-color: var(--accent-color);
 }
 
 /* =========================================
-   4. HEADER / PROFILE SECTION
+   4. HEADER / PROFILE SECTION & TYPEWRITER
    ========================================= */
 .header {
     display: flex;
@@ -195,14 +195,29 @@ img {
     margin-bottom: 0.2rem;
 }
 
-.header-content p {
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
-}
-
 .header-actions {
     display: flex;
+    gap: 1rem;
+}
+
+/* Typewriter Effect Styles */
+.typewriter-container {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    min-height: 1.65rem; 
+}
+
+.blinking-cursor {
+    font-weight: bold;
+    color: var(--accent-color);
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    from, to { opacity: 1; }
+    50% { opacity: 0; }
 }
 
 /* =========================================
@@ -213,11 +228,10 @@ img {
 }
 
 .about-content p {
-    color: #4a5568;
+    color: var(--text-muted); /* Gi-update para dark mode */
     margin-bottom: 1rem;
 }
 
-/* Container para sa floating blobs visual */
 .tech-stack-visual {
     position: relative;
     height: 100%;
@@ -228,21 +242,21 @@ img {
     width: 100%;
 }
 
+/* Tech Blobs - Gi-update para sa Dark Mode */
 .tech-blob {
     position: absolute;
-    background: #ffffff;
+    background: var(--bg-color); /* Gi-ilisdan gikan sa puti */
     border-radius: 20px;
     padding: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-    border: 1px solid #f1f5f9;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    border: 1px solid var(--border-color);
     width: 130px;
     transition: transform 0.3s ease;
 }
 
-/* Positionings */
 .tech-blob-1 { top: 10%; left: 20%; z-index: 2; }
 .tech-blob-2 { top: 40%; left: 50%; z-index: 1; }
 .tech-blob-3 { top: 60%; left: 15%; z-index: 3; }
@@ -254,16 +268,14 @@ img {
 
 .blob-label {
     font-size: 0.9rem;
-    color: #334155;
+    color: var(--text-dark); /* Puti nga text */
     font-weight: 600;
 }
 
-/* Icon Colors */
 .laravel-gradient i { color: #ff2d20; }
 .react-gradient i { color: #61dafb; }
 .db-gradient i { color: #4479a1; }
 
-/* Dotted background connection effect */
 .connection-line-visual {
     position: absolute;
     top: 50%;
@@ -271,32 +283,28 @@ img {
     transform: translate(-50%, -50%);
     width: 80%;
     height: 80%;
-    background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+    background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
     background-size: 20px 20px;
     opacity: 0.5;
     z-index: 0;
 }
 
-/* Animation Definitions */
+.floating { animation: floating 4s ease-in-out infinite; }
+.floating-slow { animation: floatingSlow 6s ease-in-out infinite; }
+.floating-fast { animation: floatingFast 3s ease-in-out infinite; }
+
 @keyframes floating {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
 }
-
 @keyframes floatingSlow {
     0%, 100% { transform: translate(0, 0); }
     50% { transform: translate(5px, -5px); }
 }
-
 @keyframes floatingFast {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
 }
-
-/* Assigning Animations */
-.floating { animation: floating 4s ease-in-out infinite; }
-.floating-slow { animation: floatingSlow 6s ease-in-out infinite; }
-.floating-fast { animation: floatingFast 3s ease-in-out infinite; }
 
 /* =========================================
    6. TECH STACK & EXPERIENCE SECTIONS
@@ -311,7 +319,7 @@ img {
 
 .tech-category {
     font-size: 1.1rem;
-    color: #4a5568;
+    color: var(--text-dark);
     margin-top: 1.5rem;
     margin-bottom: 1rem;
     font-weight: 600;
@@ -339,7 +347,7 @@ img {
     margin: 0;
 }
 
-/* Scroll Containers Base Styles */
+/* Scroll Containers */
 .build-scroll-container,
 .experience-scroll-container {
     overflow-y: auto;
@@ -347,16 +355,10 @@ img {
     margin-bottom: 1rem;
 }
 
-/* Individual Heights */
-.build-scroll-container {
-    max-height: 500px;
-}
+.build-scroll-container { max-height: 500px; }
+.experience-scroll-container { max-height: 400px; }
 
-.experience-scroll-container {
-    max-height: 400px; 
-}
-
-/* Shared Custom Vertical Scrollbar Styling */
+/* Scrollbar - Gi-update para dili puti kaayo sa Dark Mode */
 .build-scroll-container::-webkit-scrollbar,
 .experience-scroll-container::-webkit-scrollbar {
     width: 6px;
@@ -364,26 +366,26 @@ img {
 
 .build-scroll-container::-webkit-scrollbar-track,
 .experience-scroll-container::-webkit-scrollbar-track {
-    background: #f8f9fa; 
+    background: var(--bg-color); 
     border-radius: 4px;
 }
 
 .build-scroll-container::-webkit-scrollbar-thumb,
 .experience-scroll-container::-webkit-scrollbar-thumb {
-    background: #adb5bd; 
+    background: var(--border-color); 
     border-radius: 4px;
 }
 
 .build-scroll-container::-webkit-scrollbar-thumb:hover,
 .experience-scroll-container::-webkit-scrollbar-thumb:hover {
-    background: #6c757d; 
+    background: var(--text-muted); 
 }
 
 /* =========================================
    7. FOOTER & CONTACT SECTION
    ========================================= */
 footer {
-    background-color: #0a0a0a;
+    background-color: #0b0f19; /* Lighter itom para sa footer */
     color: #ffffff;
     padding: 4rem 2rem;
     margin-top: 4rem;
@@ -402,7 +404,7 @@ footer {
 }
 
 .footer-content p { 
-    color: #a0a0a0; 
+    color: var(--text-muted); 
 }
 
 .contact-form input, 
@@ -410,8 +412,8 @@ footer {
     width: 100%;
     padding: 0.8rem;
     margin-bottom: 1rem;
-    background-color: #1a1a1a;
-    border: 1px solid #333;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
     color: #fff;
     border-radius: 6px;
     font-family: inherit;
@@ -421,28 +423,21 @@ footer {
 .contact-form input:focus, 
 .contact-form textarea:focus {
     outline: none;
-    border-color: #555;
+    border-color: var(--accent-color);
 }
 
 /* =========================================
    8. RESPONSIVE DESIGN (Mobile)
    ========================================= */
 @media (max-width: 768px) {
-    .container {
-        padding: 2rem 1rem;
-    }
+    .container { padding: 2rem 1rem; }
+    .section { padding: 1.5rem; }
 
-    .section {
-        padding: 1.5rem;
-    }
-
-    /* Stack grids vertically */
     .grid-2, .grid-3 { 
         grid-template-columns: 1fr; 
         gap: 2rem; 
     }
     
-    /* Header mobile styles */
     .header { 
         flex-direction: column; 
         text-align: center; 
@@ -454,21 +449,10 @@ footer {
         height: 150px;
     }
 
-    .header-content h1 {
-        font-size: 2.2rem;
-    }
-    
-    .header-actions { 
-        justify-content: center; 
-    }
+    .header-content h1 { font-size: 2.2rem; }
+    .header-actions { justify-content: center; }
+    .footer-content { grid-template-columns: 1fr; gap: 2rem; }
 
-    /* Footer mobile styles */
-    .footer-content { 
-        grid-template-columns: 1fr; 
-        gap: 2rem; 
-    }
-
-    /* --- Tech Stack Visual Mobile Fix --- */
     .tech-stack-visual { 
         min-height: 250px; 
         margin-top: 2rem;
@@ -480,16 +464,9 @@ footer {
         border-radius: 15px;
     }
     
-    .blob-icon { 
-        font-size: 2.5rem; 
-        margin-bottom: 10px; 
-    }
+    .blob-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .blob-label { font-size: 0.8rem; }
     
-    .blob-label { 
-        font-size: 0.8rem; 
-    }
-    
-    /* Re-positioning for mobile screens */
     .tech-blob-1 { top: 10%; left: 10%; }
     .tech-blob-2 { top: 35%; left: 55%; }
     .tech-blob-3 { top: 65%; left: 5%; }

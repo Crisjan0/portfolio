@@ -13,11 +13,15 @@
         
         <!-- Profile Header -->
         <header class="header">
-            <!-- I-replace ang src gamit ang imong bag-ong transparent PNG file -->
             <img src="images/riku.png" alt="Profile Picture" class="profile-pic">
             <div class="header-content">
                 <h1>Crisjan Poliquit</h1>
-                <p>Junior Web Developer | Technical Analyst | Problem Solver</p>
+                
+                <!-- GI-UPDATE NGA PART -->
+                <p class="typewriter-container">
+                    <span id="typewriter-text"></span><span class="blinking-cursor">|</span>
+                </p>
+                
                 <div class="header-actions">
                     <a href="#contact" class="btn btn-dark btn-reach-out">
                         Reach out <span class="arrow" style="font-size: 1.5em; margin-left: 8px; vertical-align: middle;">&rarr;</span>
@@ -279,5 +283,28 @@
             }
         });
     </script>
+    <script>
+    // Ang text nga gusto nimo i-type
+    const textToType = "Junior Web Developer | Technical Analyst | Problem Solver";
+    
+    // Unsa ka paspas ang pag-type (in milliseconds). Pwede nimo ni usbon!
+    const typingSpeed = 50; 
+    
+    let charIndex = 0;
+    const typewriterElement = document.getElementById("typewriter-text");
+
+    function typeWriter() {
+        if (charIndex < textToType.length) {
+            typewriterElement.textContent += textToType.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeWriter, typingSpeed);
+        }
+    }
+
+    // Sugdan ang animation inig load sa page
+    window.addEventListener('DOMContentLoaded', (event) => {
+        typeWriter();
+    });
+</script>
 </body>
 </html>
