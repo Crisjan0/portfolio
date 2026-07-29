@@ -217,7 +217,7 @@
                     </div>
                     <div class="project-info">
                         <h3>HRIS & Attendance Systems</h3>
-                        <p>Comprehensive employee tracking modules with integrated RFID attendance logging for streamlined workforce management.</p>
+<p>Designed to replace manual attendance tracking. This system uses RFID for quick daily time logs and keeps all employee data in one secure platform for easier management.</p>
                     </div>
                 </div>
                 <div class="project-card">
@@ -283,6 +283,19 @@
             </div>
         </section>
 
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <img class="modal-image" id="modalImage" src="" alt="">
+            <div class="modal-info">
+                <h3 id="modalTitle"></h3>
+                <p id="modalDesc"></p>
+            </div>
+        </div>
     </div>
 
     <!-- Contact -->
@@ -359,6 +372,39 @@
                 navLinks.classList.remove('open');
                 toggle.classList.remove('active');
             });
+        });
+
+        // === Project Modal ===
+        const modal = document.getElementById('projectModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalClose = document.getElementById('modalClose');
+        const modalOverlay = document.getElementById('modalOverlay');
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const img = this.querySelector('.project-image img');
+                const title = this.querySelector('.project-info h3');
+                const desc = this.querySelector('.project-info p');
+                modalImage.src = img.src;
+                modalImage.alt = img.alt;
+                modalTitle.textContent = title.textContent;
+                modalDesc.textContent = desc.textContent;
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', closeModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
         });
 
         // === Scroll Reveal ===
