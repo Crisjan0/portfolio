@@ -4,307 +4,435 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crisjan.tech | Junior Web Developer</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <nav class="navbar" id="navbar">
+        <div class="nav-content">
+            <a href="#" class="nav-logo">CJ<span class="accent-dot">.</span></a>
+            <div class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#tech" class="nav-link">Tech Stack</a>
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="noise"></div>
+
     <div class="container">
-        
-        <!-- Profile Header -->
-        <header class="header">
-            <img src="images/riku.png" alt="Profile Picture" class="profile-pic">
-            <div class="header-content">
-                <h1>Crisjan Poliquit</h1>
-                
-                <!-- GI-UPDATE NGA PART -->
-                <p class="typewriter-container">
-                    <span id="typewriter-text"></span><span class="blinking-cursor">|</span>
-                </p>
-                
-                <div class="header-actions">
-                    <a href="#contact" class="btn btn-dark btn-reach-out">
-                        Reach out <span class="arrow" style="font-size: 1.5em; margin-left: 8px; vertical-align: middle;">&rarr;</span>
-                    </a>
-                    <a href="#" class="btn btn-outline">View Resume</a>
+
+        <!-- Hero -->
+        <header class="hero" id="hero">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">Full-Stack Developer</div>
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Crisjan Poliquit</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        <span id="typewriter-text"></span><span class="cursor-blink">|</span>
+                    </p>
+                    <p class="hero-desc">Building robust web applications and seamless digital experiences across diverse technical ecosystems.</p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary">
+                            Let's Talk
+                            <i class="fas fa-arrow-right btn-icon"></i>
+                        </a>
+                        <a href="#" class="btn btn-ghost">
+                            <i class="fas fa-file-alt"></i>
+                            View Resume
+                        </a>
+                    </div>
+                    <div class="hero-socials">
+                        <a href="https://github.com/Crisjan0" target="_blank" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="mailto:crisjancastro2@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="profile-ring">
+                        <img src="images/riku.png" alt="Crisjan Poliquit" class="profile-image">
+                    </div>
+                    <div class="floating-techs">
+                        <div class="float-card float-card-1">
+                            <i class="fab fa-laravel"></i>
+                            <span>Laravel</span>
+                        </div>
+                        <div class="float-card float-card-2">
+                            <i class="fab fa-react"></i>
+                            <span>React</span>
+                        </div>
+                        <div class="float-card float-card-3">
+                            <i class="fas fa-database"></i>
+                            <span>Database</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </header>
 
-        <!-- About Section -->
-        <section class="section grid-2 align-center">
-            <div class="about-content">
-                <h2>About</h2>
-                <p>Crisjan's experience in scalable full-stack applications focuses on robust implementation and seamless integration across diverse technical ecosystems.</p>
-                <p>He provides diverse technical support across different sectors, offering enterprise solutions, legacy system migration, and creative problem-solving tailored to each project's unique demands.</p>
-            </div>
-            
-            <!-- Animated IDE Mockup -->
-                <div class="tech-stack-visual">
-                    <div class="tech-blob tech-blob-1 floating">
-                        <div class="blob-icon laravel-gradient">
-                            <i class="fab fa-laravel"></i>
+        <!-- About -->
+        <section class="section reveal" id="about">
+            <div class="section-grid align-center">
+                <div class="about-text">
+                    <span class="section-label">About Me</span>
+                    <h2 class="section-title">Turning complex problems into <span class="gradient-text">elegant solutions</span></h2>
+                    <p>Crisjan's experience in scalable full-stack applications focuses on robust implementation and seamless integration across diverse technical ecosystems.</p>
+                    <p>He provides diverse technical support across different sectors, offering enterprise solutions, legacy system migration, and creative problem-solving tailored to each project's unique demands.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number" data-target="12">0</span>
+                            <span class="stat-label">Projects Built</span>
                         </div>
-                        <div class="blob-label">Laravel</div>
-                    </div>
-                    <div class="tech-blob tech-blob-2 floating-slow">
-                        <div class="blob-icon react-gradient">
-                            <i class="fab fa-react"></i>
+                        <div class="stat">
+                            <span class="stat-number" data-target="8">0</span>
+                            <span class="stat-label">Technologies</span>
                         </div>
-                        <div class="blob-label">React</div>
-                    </div>
-                    <div class="tech-blob tech-blob-3 floating-fast">
-                        <div class="blob-icon db-gradient">
-                            <i class="fas fa-database"></i>
+                        <div class="stat">
+                            <span class="stat-number" data-target="5">0</span>
+                            <span class="stat-label">Years Exp.</span>
                         </div>
-                        <div class="blob-label">Database Design</div>
                     </div>
-                    <div class="connection-line-visual"></div>
                 </div>
-        </section>
-
-        <!-- Tech Stack & Experience -->
-        <section class="section grid-2">
-            <div class="tech-stack-container">
-                <h2 class="section-title">Core Technologies</h2>
-                
-                <!-- Frontend Section -->
-                <h3 class="tech-category">Frontend</h3>
-                <div class="tech-tags">
-                    <span class="tech-tag"><i class="fa-brands fa-html5" style="color: #E34F26;"></i> HTML/CSS</span>
-                    <span class="tech-tag"><i class="fa-brands fa-js" style="color: #F7DF1E;"></i> JavaScript</span>
-                    <span class="tech-tag"><i class="fa-brands fa-react" style="color: #61DAFB;"></i> React</span>
-                    <span class="tech-tag"><i class="fa-brands fa-bootstrap" style="color: #7952B3;"></i> Bootstrap</span>
-                    <span class="tech-tag"><i class="fa-brands fa-css3-alt" style="color: #06B6D4;"></i> Tailwind CSS</span>
-                </div>
-
-                <!-- Backend & Database Section -->
-                <h3 class="tech-category">Backend & Database</h3>
-                <div class="tech-tags">
-                    <span class="tech-tag"><i class="fa-brands fa-php" style="color: #777BB4;"></i> PHP</span>
-                    <span class="tech-tag"><i class="fa-brands fa-laravel" style="color: #FF2D20;"></i> Laravel</span>
-                    <span class="tech-tag"><i class="fa-brands fa-node-js" style="color: #339933;"></i> Node.js</span>
-                    <span class="tech-tag"><i class="fa-solid fa-database" style="color: #4479A1;"></i> MySQL</span>
-                    <span class="tech-tag"><i class="fa-solid fa-database" style="color: #003B57;"></i> SQLite</span>
-                </div>
-
-                <!-- Tools Section -->
-                <h3 class="tech-category">Tools</h3>
-                <div class="tech-tags">
-                    <span class="tech-tag"><i class="fa-solid fa-box-open" style="color: #885630;"></i> Composer</span>
-                    <span class="tech-tag"><i class="fa-brands fa-npm" style="color: #CB3837;"></i> npm</span>
-                    <span class="tech-tag"><i class="fa-brands fa-git-alt" style="color: #F05032;"></i> Git</span>
-                </div>
-            </div>
-            
-            <div class="experience-section">
-                <h2>What I Do</h2>
-                
-                <!-- Scrollable Container -->
-                <div class="experience-scroll-container">
-                    
-                    <div class="experience-item">
-                        <h3>Web Application Consultant</h3>
-                        <p>I plan and design reliable web applications, making sure the databases and systems are well-structured and connected.</p>
+                <div class="about-tech-visual">
+                    <div class="dot-grid"></div>
+                    <div class="tech-orbit">
+                        <div class="orbit-item orbit-item-1"><i class="fab fa-php"></i></div>
+                        <div class="orbit-item orbit-item-2"><i class="fab fa-js"></i></div>
+                        <div class="orbit-item orbit-item-3"><i class="fab fa-laravel"></i></div>
+                        <div class="orbit-item orbit-item-4"><i class="fab fa-react"></i></div>
+                        <div class="orbit-item orbit-item-5"><i class="fas fa-database"></i></div>
+                        <div class="orbit-item orbit-item-6"><i class="fab fa-node-js"></i></div>
+                        <div class="orbit-center"><i class="fas fa-code"></i></div>
                     </div>
-                    
-                    <div class="experience-item">
-                        <h3>IT Infrastructure Specialist</h3>
-                        <p>I manage and secure computer systems, hardware setups, and business software.</p>
-                    </div>
-                    
-                    <div class="experience-item">
-                        <h3>Full-Stack Systems & Applications</h3>
-                        <p>I build complete, custom web applications like inventory management and HR systems from scratch. I handle both the database logic and the user interface.</p>
-                    </div>
-
-                    <div class="experience-item">
-                        <h3>Database & Integration Specialist</h3>
-                        <p>I design relational databases and integrate external technologies like RFID and QR codes to make systems smarter and more efficient.</p>
-                    </div>
-                    
-                    <div class="experience-item">
-                        <h3>Agile Software Developer</h3>
-                        <p>I develop software using the Agile methodology, working in flexible stages to quickly adapt to project changes and improve system features.</p>
-                    </div>   
-                    
                 </div>
             </div>
         </section>
 
-        <!-- What I Build Section -->
-        <section class="section">
-            <h2>What I Build</h2>
-            <br>
-            
-            <!-- Vertical Scrollable Container -->
-            <div class="build-scroll-container">
-                
-                <!-- Your existing grid layout -->
-                <div class="grid-3">
-                    <div class="card">
-                        <img src="images/hris.png" alt="HRIS System" style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px;">
+        <!-- Tech Stack -->
+        <section class="section reveal" id="tech">
+            <div class="section-header">
+                <span class="section-label">Tech Stack</span>
+                <h2 class="section-title">Core <span class="gradient-text">Technologies</span></h2>
+            </div>
+            <div class="tech-categories">
+                <div class="tech-group">
+                    <div class="tech-group-header">
+                        <i class="fas fa-palette"></i>
+                        <h3>Frontend</h3>
+                    </div>
+                    <div class="tech-pills">
+                        <span class="pill"><i class="fa-brands fa-html5" style="color: #E34F26;"></i> HTML/CSS</span>
+                        <span class="pill"><i class="fa-brands fa-js" style="color: #F7DF1E;"></i> JavaScript</span>
+                        <span class="pill"><i class="fa-brands fa-react" style="color: #61DAFB;"></i> React</span>
+                        <span class="pill"><i class="fa-brands fa-bootstrap" style="color: #7952B3;"></i> Bootstrap</span>
+                        <span class="pill"><i class="fa-brands fa-css3-alt" style="color: #06B6D4;"></i> Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="tech-group">
+                    <div class="tech-group-header">
+                        <i class="fas fa-server"></i>
+                        <h3>Backend & Database</h3>
+                    </div>
+                    <div class="tech-pills">
+                        <span class="pill"><i class="fa-brands fa-php" style="color: #777BB4;"></i> PHP</span>
+                        <span class="pill"><i class="fa-brands fa-laravel" style="color: #FF2D20;"></i> Laravel</span>
+                        <span class="pill"><i class="fa-brands fa-node-js" style="color: #339933;"></i> Node.js</span>
+                        <span class="pill"><i class="fas fa-database" style="color: #4479A1;"></i> MySQL</span>
+                        <span class="pill"><i class="fas fa-database" style="color: #003B57;"></i> SQLite</span>
+                    </div>
+                </div>
+                <div class="tech-group">
+                    <div class="tech-group-header">
+                        <i class="fas fa-tools"></i>
+                        <h3>Tools</h3>
+                    </div>
+                    <div class="tech-pills">
+                        <span class="pill"><i class="fas fa-box-open" style="color: #885630;"></i> Composer</span>
+                        <span class="pill"><i class="fa-brands fa-npm" style="color: #CB3837;"></i> npm</span>
+                        <span class="pill"><i class="fa-brands fa-git-alt" style="color: #F05032;"></i> Git</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What I Do -->
+        <section class="section reveal" id="services">
+            <div class="section-header">
+                <span class="section-label">Services</span>
+                <h2 class="section-title">What <span class="gradient-text">I Do</span></h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Web Application Consultant</h3>
+                    <p>I plan and design reliable web applications, making sure the databases and systems are well-structured and connected.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>IT Infrastructure Specialist</h3>
+                    <p>I manage and secure computer systems, hardware setups, and business software.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Full-Stack Systems & Applications</h3>
+                    <p>I build complete, custom web applications like inventory management and HR systems from scratch.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-database"></i></div>
+                    <h3>Database & Integration Specialist</h3>
+                    <p>I design relational databases and integrate external technologies like RFID and QR codes to make systems smarter.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Agile Software Developer</h3>
+                    <p>I develop software using the Agile methodology, working in flexible stages to quickly adapt to project changes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- What I Build -->
+        <section class="section reveal" id="work">
+            <div class="section-header">
+                <span class="section-label">Portfolio</span>
+                <h2 class="section-title">What I <span class="gradient-text">Build</span></h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/hris.png" alt="HRIS System">
+                        <div class="project-overlay">
+                            <span class="project-tag">HR System</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
                         <h3>HRIS & Attendance Systems</h3>
-                        <p>Building comprehensive employee tracking modules with integrated RFID attendance logging for streamlined workforce management.</p>
-                    </div>
-                    
-                    <div class="card">
-                        <img src="images/lab.png" alt="Laboratory Monitoring" style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px;">
-                        <h3>Laboratory Monitoring Systems</h3>
-                        <p>Developing systems to manage hardware assets, track equipment borrowing, and handle student room assignments efficiently.</p>
-                    </div>
-                    
-                    <div class="card">
-                        <img src="images/inventory.png" alt="Smart Inventory" style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px;">
-                        <h3>Point of Sale & Inventory Systems</h3>
-                        <p>Building unified platforms to monitor daily transactions, track total inventory value, and automatically flag items needing restocking to keep business operations running smoothly.</p>
-                    </div>
-
-                    <div class="card">
-                        <img src="images/osa.png" alt="Custom Web App" style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px;">
-                        <h3>Student Affairs Systems</h3>
-                        <p>Developing secure platforms to efficiently manage student violations, track disciplinary records, and generate detailed reports with integrated Google authentication for authorized personnel.</p>
-                    </div>
-
-                    <div class="card">
-                        <!-- Siguroha nga sakto ang filename sa imong image folder -->
-                        <img src="images/fee.png" alt="SSC Payment Tracking Dashboard" style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px;">
-                        <h3>Fee Collection Systems</h3>
-                        <p>Building dedicated payment tracking platforms for student organizations. Features include real-time, course-based collection overviews, secure user management, and streamlined fee recording.</p>
-                    </div>
-
-                    <div class="card">
-                        <!-- Siguroha nga sakto ang filename sa imong image folder -->
-                        <img src="images/depa.png" alt="DEPA Association Portal" style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px;">
-                        <h3>Association Management Systems</h3>
-                        <p>Building comprehensive portals for professional organizations to track membership statuses, publish official announcements, and manage specialized technical documents like electrical reports.</p>
+                        <p>Comprehensive employee tracking modules with integrated RFID attendance logging for streamlined workforce management.</p>
                     </div>
                 </div>
-                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/lab.png" alt="Laboratory Monitoring">
+                        <div class="project-overlay">
+                            <span class="project-tag">Monitoring</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Laboratory Monitoring Systems</h3>
+                        <p>Systems to manage hardware assets, track equipment borrowing, and handle student room assignments efficiently.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/inventory.png" alt="POS Inventory">
+                        <div class="project-overlay">
+                            <span class="project-tag">POS System</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Point of Sale & Inventory Systems</h3>
+                        <p>Unified platforms to monitor daily transactions, track inventory value, and auto-flag items needing restocking.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/osa.png" alt="Student Affairs">
+                        <div class="project-overlay">
+                            <span class="project-tag">Education</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Student Affairs Systems</h3>
+                        <p>Secure platforms to manage student violations, track disciplinary records, and generate detailed reports.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/fee.png" alt="Fee Collection">
+                        <div class="project-overlay">
+                            <span class="project-tag">Finance</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Fee Collection Systems</h3>
+                        <p>Payment tracking platforms with real-time, course-based collection overviews and secure fee recording.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/depa.png" alt="Association Management">
+                        <div class="project-overlay">
+                            <span class="project-tag">Portal</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Association Management Systems</h3>
+                        <p>Comprehensive portals for professional organizations to track memberships, publish announcements, and manage documents.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
     </div>
 
-    <!-- Footer / Contact Section -->
-    <footer id="contact">
+    <!-- Contact -->
+    <footer class="footer" id="contact">
+        <div class="footer-bg"></div>
         <div class="footer-content">
-            <div>
-                <h2>Let's work together</h2>
-                <p>I am always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out using the form.</p>
+            <div class="footer-text reveal">
+                <span class="section-label light">Contact</span>
+                <h2 class="section-title light">Let's work <span class="gradient-text">together</span></h2>
+                <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+                <div class="footer-contact-info">
+                    <a href="mailto:crisjancastro2@gmail.com" class="contact-line">
+                        <i class="fas fa-envelope"></i>
+                        crisjancastro2@gmail.com
+                    </a>
+                </div>
             </div>
-            <div class="contact-form">
-                <!-- GI-UPDATE PARA SA FORMSUBMIT AJAX -->
-                <form id="contactForm">
-                    <!-- Gi-tangtang na nato ang Web3Forms access_key dire -->
-                    <input type="text" name="name" placeholder="Enter your full name" required>
-                    <input type="email" name="email" placeholder="Enter your email address" required>
-                    <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
-                    
-                    <button type="submit" id="submitBtn" class="btn btn-outline" style="color: white; border-color: white;">Send Message</button>
+            <div class="footer-form reveal">
+                <form id="contactForm" class="form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" required placeholder=" ">
+                        <label for="name">Your Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" required placeholder=" ">
+                        <label for="email">Your Email</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="4" required placeholder=" "></textarea>
+                        <label for="message">Your Message</label>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn btn-primary">
+                        Send Message
+                        <i class="fas fa-paper-plane btn-icon"></i>
+                    </button>
+                    <p id="resultMsg" class="form-result"></p>
                 </form>
-
-                <!-- Gamay nga text para sa success/error message -->
-                <p id="resultMsg" style="color: #4ade80; display: none; margin-top: 10px;">Message sent successfully!</p>
             </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Crisjan Poliquit. Built with <i class="fas fa-heart"></i> and a lot of <i class="fas fa-mug-hot"></i></p>
         </div>
     </footer>
 
-    <!-- Sakto nga pwesto sa scripts (sulod sa body) -->
     <script>
-        const form = document.getElementById('contactForm');
-        const resultMsg = document.getElementById('resultMsg');
-        const submitBtn = document.getElementById('submitBtn');
+        // === Typewriter ===
+        const textToType = "Junior Web Developer | Technical Analyst | Problem Solver";
+        let charIndex = 0;
+        const el = document.getElementById("typewriter-text");
+        function typeWriter() {
+            if (charIndex < textToType.length) {
+                el.textContent += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => typeWriter());
 
-        form.addEventListener('submit', function(e) {
-            e.preventDefault(); // Pugngan ang page nga mo-reload
+        // === Navbar Scroll Effect ===
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
 
-            // Usbon ang text sa button para makabalo ang user nga nag-send pa
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-
-            // Kuhaon ang data gikan sa form
-            const formData = new FormData(form);
-            const object = Object.fromEntries(formData);
-            const json = JSON.stringify(object);
-
-            // GI-ILISAN ANG URL PARA MODERETSO SA IMONG EMAIL GAMIT ANG FORMSUBMIT
-            fetch('https://formsubmit.co/ajax/crisjancastro2@gmail.com', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: json
-            })
-            .then(async (response) => {
-                if (response.ok) { // Gi-usab nako ni to response.ok para mas accurate
-                    // Pag-success og send
-                    resultMsg.style.display = 'block';
-                    resultMsg.style.color = '#4ade80'; // Green color
-                    resultMsg.textContent = 'Message sent successfully!';
-                    form.reset(); // I-clear ang form
-                } else {
-                    // Pag naay error
-                    resultMsg.style.display = 'block';
-                    resultMsg.style.color = '#f87171'; // Red color
-                    resultMsg.textContent = 'Something went wrong. Please try again.';
-                }
-            })
-            .catch((error) => {
-                console.log(error);
-                resultMsg.style.display = 'block';
-                resultMsg.style.color = '#f87171';
-                resultMsg.textContent = 'Something went wrong. Please check your connection.';
-            })
-            .finally(() => {
-                // Ibalik sa normal ang button
-                submitBtn.textContent = 'Send Message';
-                submitBtn.disabled = false;
-                
-                // I-hide ang message human sa 5 ka segundo
-                setTimeout(() => {
-                    resultMsg.style.display = 'none';
-                }, 5000);
+        // === Mobile Nav Toggle ===
+        const toggle = document.getElementById('navToggle');
+        const navLinks = document.querySelector('.nav-links');
+        toggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            toggle.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                toggle.classList.remove('active');
             });
         });
 
-        // Toggle Experience Code
-        const toggleBtn = document.getElementById('toggleExperienceBtn');
-        const moreExp = document.getElementById('more-experience');
+        // === Scroll Reveal ===
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        toggleBtn.addEventListener('click', function() {
-            if (moreExp.style.display === 'none') {
-                moreExp.style.display = 'block';
-                toggleBtn.textContent = 'View Less';
-            } else {
-                moreExp.style.display = 'none';
-                toggleBtn.textContent = 'View All';
-            }
+        // === Counter Animation ===
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target);
+                    let current = 0;
+                    const step = Math.ceil(target / 30);
+                    const interval = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            el.textContent = target + '+';
+                            clearInterval(interval);
+                        } else {
+                            el.textContent = current;
+                        }
+                    }, 40);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+
+        // === Contact Form ===
+        const form = document.getElementById('contactForm');
+        const resultMsg = document.getElementById('resultMsg');
+        const submitBtn = document.getElementById('submitBtn');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+            fetch('https://formsubmit.co/ajax/crisjancastro2@gmail.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: json
+            })
+            .then(async (response) => {
+                resultMsg.style.display = 'block';
+                if (response.ok) {
+                    resultMsg.className = 'form-result success';
+                    resultMsg.textContent = 'Message sent successfully!';
+                    form.reset();
+                } else {
+                    resultMsg.className = 'form-result error';
+                    resultMsg.textContent = 'Something went wrong. Please try again.';
+                }
+            })
+            .catch(() => {
+                resultMsg.style.display = 'block';
+                resultMsg.className = 'form-result error';
+                resultMsg.textContent = 'Something went wrong. Please check your connection.';
+            })
+            .finally(() => {
+                submitBtn.textContent = 'Send Message';
+                submitBtn.disabled = false;
+                setTimeout(() => { resultMsg.style.display = 'none'; }, 5000);
+            });
         });
     </script>
-    <script>
-    // Ang text nga gusto nimo i-type
-    const textToType = "Junior Web Developer | Technical Analyst | Problem Solver";
-    
-    // Unsa ka paspas ang pag-type (in milliseconds). Pwede nimo ni usbon!
-    const typingSpeed = 50; 
-    
-    let charIndex = 0;
-    const typewriterElement = document.getElementById("typewriter-text");
-
-    function typeWriter() {
-        if (charIndex < textToType.length) {
-            typewriterElement.textContent += textToType.charAt(charIndex);
-            charIndex++;
-            setTimeout(typeWriter, typingSpeed);
-        }
-    }
-
-    // Sugdan ang animation inig load sa page
-    window.addEventListener('DOMContentLoaded', (event) => {
-        typeWriter();
-    });
-</script>
 </body>
 </html>
