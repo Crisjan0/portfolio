@@ -253,6 +253,25 @@ body {
     display: flex;
     gap: 1rem;
 }
+
+.visitor-stats {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+.visitor-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+.visitor-item i {
+    font-size: 0.75rem;
+    color: var(--accent-1);
+    width: 14px;
+}
 .social-link {
     display: flex;
     align-items: center;

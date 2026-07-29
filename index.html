@@ -56,6 +56,20 @@
                         <a href="https://github.com/Crisjan0" target="_blank" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
                         <a href="mailto:crisjancastro2@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
                     </div>
+                    <div class="visitor-stats" id="visitorStats">
+                        <div class="visitor-item">
+                            <i class="fas fa-eye"></i>
+                            <span><span id="visitCount">0</span> visits</span>
+                        </div>
+                        <div class="visitor-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="visitorLocation">Detecting...</span>
+                        </div>
+                        <div class="visitor-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="visitorTime">--:--</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="hero-visual">
                     <div class="profile-ring">
@@ -357,6 +371,52 @@
             }
         }
         window.addEventListener('DOMContentLoaded', () => typeWriter());
+
+        // === Visitor Stats ===
+        (async function() {
+            const visited = localStorage.getItem('cj_visited');
+            if (!visited) {
+                try {
+                    await fetch('https://api.countapi.xyz/hit/crisjan-portfolio/visits');
+                    localStorage.setItem('cj_visited', '1');
+                } catch {}
+            }
+            try {
+                const countRes = await fetch('https://api.countapi.xyz/get/crisjan-portfolio/visits');
+                const countData = await countRes.json();
+                document.getElementById('visitCount').textContent = countData.value.toLocaleString();
+            } catch { document.getElementById('visitCount').textContent = '—'; }
+
+            try {
+                const locRes = await fetch('https://ip-api.com/json/?fields=city,country');
+                const locData = await locRes.json();
+                if (locData.status === 'success') {
+                    const city = locData.city || '';
+                    const country = locData.country || '';
+                    document.getElementById('visitorLocation').textContent =
+                        city && country ? `${city}, ${country}` : city || country || 'Unknown';
+                } else throw new Error();
+            } catch {
+                try {
+                    const locRes2 = await fetch('https://ipapi.co/json/');
+                    const locData2 = await locRes2.json();
+                    const city = locData2.city || '';
+                    const country = locData2.country_name || '';
+                    document.getElementById('visitorLocation').textContent =
+                        city && country ? `${city}, ${country}` : city || country || 'Unknown';
+                } catch {
+                    document.getElementById('visitorLocation').textContent = 'Unknown';
+                }
+            }
+
+            function updateTime() {
+                const now = new Date();
+                document.getElementById('visitorTime').textContent =
+                    now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            updateTime();
+            setInterval(updateTime, 30000);
+        })();
 
         // === Navbar Scroll Effect ===
         const navbar = document.getElementById('navbar');
