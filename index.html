@@ -54,8 +54,6 @@
                     </div>
                     <div class="hero-socials">
                         <a href="https://github.com/Crisjan0" target="_blank" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
                         <a href="mailto:crisjancastro2@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
                     </div>
                 </div>
@@ -64,17 +62,23 @@
                         <img src="images/riku.png" alt="Crisjan Poliquit" class="profile-image">
                     </div>
                     <div class="floating-techs">
-                        <div class="float-card float-card-1">
-                            <i class="fab fa-laravel"></i>
-                            <span>Laravel</span>
+                        <div class="float-wrap float-wrap-1">
+                            <div class="float-card float-card-1">
+                                <i class="fab fa-laravel"></i>
+                                <span>Laravel</span>
+                            </div>
                         </div>
-                        <div class="float-card float-card-2">
-                            <i class="fab fa-react"></i>
-                            <span>React</span>
+                        <div class="float-wrap float-wrap-2">
+                            <div class="float-card float-card-2">
+                                <i class="fab fa-react"></i>
+                                <span>React</span>
+                            </div>
                         </div>
-                        <div class="float-card float-card-3">
-                            <i class="fas fa-database"></i>
-                            <span>Database</span>
+                        <div class="float-wrap float-wrap-3">
+                            <div class="float-card float-card-3">
+                                <i class="fas fa-database"></i>
+                                <span>Database</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -99,7 +103,7 @@
                             <span class="stat-label">Technologies</span>
                         </div>
                         <div class="stat">
-                            <span class="stat-number" data-target="5">0</span>
+                            <span class="stat-number" data-target="3">0</span>
                             <span class="stat-label">Years Exp.</span>
                         </div>
                     </div>
@@ -359,6 +363,22 @@
         window.addEventListener('scroll', () => {
             navbar.classList.toggle('scrolled', window.scrollY > 50);
         });
+
+        // === Scroll Parallax ===
+        const profileRing = document.querySelector('.profile-ring');
+        const floatWraps = document.querySelectorAll('.float-wrap');
+        if (profileRing) {
+            window.addEventListener('scroll', () => {
+                const sy = window.scrollY;
+                requestAnimationFrame(() => {
+                    profileRing.style.transform = `translateY(${sy * 0.15}px)`;
+                    floatWraps.forEach((wrap, i) => {
+                        const dir = i === 1 ? -1 : 1;
+                        wrap.style.transform = `translateY(${sy * 0.25 * dir}px)`;
+                    });
+                });
+            });
+        }
 
         // === Mobile Nav Toggle ===
         const toggle = document.getElementById('navToggle');
