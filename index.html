@@ -29,13 +29,26 @@
 
     <div class="noise"></div>
 
+    <!-- Background Music Control -->
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle background music">
+        <i class="fas fa-music"></i>
+    </button>
+    <audio id="bgMusic" loop>
+        <source src="audio/background-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
     <div class="container">
 
         <!-- Hero -->
         <header class="hero" id="hero">
             <div class="hero-grid">
                 <div class="hero-content">
-                    <div class="hero-badge">Full-Stack Developer</div>
+                    <div class="hero-badge">Web Developer</div>
                     <h1 class="hero-title">
                         <span class="gradient-text">Crisjan Poliquit</span>
                     </h1>
@@ -387,25 +400,68 @@
                 document.getElementById('visitCount').textContent = countData.value.toLocaleString();
             } catch { document.getElementById('visitCount').textContent = '—'; }
 
-            try {
-                const locRes = await fetch('https://ip-api.com/json/?fields=city,country');
-                const locData = await locRes.json();
-                if (locData.status === 'success') {
-                    const city = locData.city || '';
-                    const country = locData.country || '';
-                    document.getElementById('visitorLocation').textContent =
-                        city && country ? `${city}, ${country}` : city || country || 'Unknown';
-                } else throw new Error();
-            } catch {
+            // Try browser geolocation first for accuracy
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(async (position) => {
+                    try {
+                        const { latitude, longitude } = position.coords;
+                        const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+                        const geoData = await geoRes.json();
+                        const city = geoData.address.city || geoData.address.town || geoData.address.municipality || '';
+                        const country = geoData.address.country || '';
+                        document.getElementById('visitorLocation').textContent =
+                            city && country ? `${city}, ${country}` : country || 'Unknown';
+                    } catch {
+                        fallbackIPLocation();
+                    }
+                }, () => {
+                    fallbackIPLocation();
+                });
+            } else {
+                fallbackIPLocation();
+            }
+
+            async function fallbackIPLocation() {
                 try {
-                    const locRes2 = await fetch('https://ipapi.co/json/');
-                    const locData2 = await locRes2.json();
-                    const city = locData2.city || '';
-                    const country = locData2.country_name || '';
-                    document.getElementById('visitorLocation').textContent =
-                        city && country ? `${city}, ${country}` : city || country || 'Unknown';
+                    const locRes = await fetch('https://ipapi.co/json/');
+                    const locData = await locRes.json();
+                    const city = locData.city || '';
+                    const region = locData.region || '';
+                    const country = locData.country_name || '';
+
+                    let locationText = '';
+                    if (city && country) {
+                        locationText = `${city}, ${country}`;
+                    } else if (region && country) {
+                        locationText = `${region}, ${country}`;
+                    } else {
+                        locationText = country || 'Unknown';
+                    }
+
+                    document.getElementById('visitorLocation').textContent = locationText;
                 } catch {
-                    document.getElementById('visitorLocation').textContent = 'Unknown';
+                    try {
+                        const locRes2 = await fetch('https://ip-api.com/json/?fields=city,regionName,country');
+                        const locData2 = await locRes2.json();
+                        if (locData2.status === 'success') {
+                            const city = locData2.city || '';
+                            const region = locData2.regionName || '';
+                            const country = locData2.country || '';
+
+                            let locationText = '';
+                            if (city && country) {
+                                locationText = `${city}, ${country}`;
+                            } else if (region && country) {
+                                locationText = `${region}, ${country}`;
+                            } else {
+                                locationText = country || 'Unknown';
+                            }
+
+                            document.getElementById('visitorLocation').textContent = locationText;
+                        } else throw new Error();
+                    } catch {
+                        document.getElementById('visitorLocation').textContent = 'Philippines';
+                    }
                 }
             }
 
@@ -557,6 +613,48 @@
                 submitBtn.disabled = false;
                 setTimeout(() => { resultMsg.style.display = 'none'; }, 5000);
             });
+        });
+
+        // === Background Music ===
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        // Force looping programmatically
+        bgMusic.loop = true;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                bgMusic.play();
+                musicToggle.classList.add('playing');
+                isPlaying = true;
+            }
+        });
+
+        // === Dark/Light Theme Toggle ===
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.querySelector('i').className = 'fas fa-sun';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            let theme = 'light';
+            if (document.documentElement.getAttribute('data-theme') !== 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.querySelector('i').className = 'fas fa-sun';
+                theme = 'dark';
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeToggle.querySelector('i').className = 'fas fa-moon';
+            }
+            localStorage.setItem('theme', theme);
         });
     </script>
 </body>
