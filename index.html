@@ -29,18 +29,13 @@
 
     <div class="noise"></div>
 
-    <!-- Background Music Control -->
-    <button class="music-toggle" id="musicToggle" aria-label="Toggle background music">
-        <i class="fas fa-music"></i>
+    <!-- Combined Dark Mode & Music Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode and music">
+        <i class="fas fa-moon"></i>
     </button>
     <audio id="bgMusic" loop>
         <source src="audio/background-music.mp3" type="audio/mpeg">
     </audio>
-
-    <!-- Dark Mode Toggle -->
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <i class="fas fa-moon"></i>
-    </button>
 
     <div class="container">
 
@@ -387,18 +382,11 @@
 
         // === Visitor Stats ===
         (async function() {
-            const visited = localStorage.getItem('cj_visited');
-            if (!visited) {
-                try {
-                    await fetch('https://api.countapi.xyz/hit/crisjan-portfolio/visits');
-                    localStorage.setItem('cj_visited', '1');
-                } catch {}
-            }
-            try {
-                const countRes = await fetch('https://api.countapi.xyz/get/crisjan-portfolio/visits');
-                const countData = await countRes.json();
-                document.getElementById('visitCount').textContent = countData.value.toLocaleString();
-            } catch { document.getElementById('visitCount').textContent = '—'; }
+            // Simple localStorage-based visitor counter
+            let visitCount = parseInt(localStorage.getItem('cj_visit_count') || '0');
+            visitCount++;
+            localStorage.setItem('cj_visit_count', visitCount.toString());
+            document.getElementById('visitCount').textContent = visitCount.toLocaleString();
 
             // Try browser geolocation first for accuracy
             if (navigator.geolocation) {
@@ -615,46 +603,47 @@
             });
         });
 
-        // === Background Music ===
-        const musicToggle = document.getElementById('musicToggle');
+        // === Combined Dark Mode & Music Toggle ===
+        const themeToggle = document.getElementById('themeToggle');
         const bgMusic = document.getElementById('bgMusic');
-        let isPlaying = false;
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        const currentMusicState = localStorage.getItem('music') || 'paused';
 
         // Force looping programmatically
         bgMusic.loop = true;
 
-        musicToggle.addEventListener('click', () => {
-            if (isPlaying) {
-                bgMusic.pause();
-                musicToggle.classList.remove('playing');
-                isPlaying = false;
-            } else {
-                bgMusic.play();
-                musicToggle.classList.add('playing');
-                isPlaying = true;
-            }
-        });
-
-        // === Dark/Light Theme Toggle ===
-        const themeToggle = document.getElementById('themeToggle');
-        const currentTheme = localStorage.getItem('theme') || 'light';
-
+        // Restore previous state on load
         if (currentTheme === 'dark') {
             document.documentElement.setAttribute('data-theme', 'dark');
             themeToggle.querySelector('i').className = 'fas fa-sun';
         }
+        if (currentMusicState === 'playing') {
+            bgMusic.play();
+            themeToggle.classList.add('playing');
+        }
 
         themeToggle.addEventListener('click', () => {
             let theme = 'light';
+            let musicState = 'paused';
+
             if (document.documentElement.getAttribute('data-theme') !== 'dark') {
+                // Switch to dark mode and play music
                 document.documentElement.setAttribute('data-theme', 'dark');
                 themeToggle.querySelector('i').className = 'fas fa-sun';
+                bgMusic.play();
+                themeToggle.classList.add('playing');
                 theme = 'dark';
+                musicState = 'playing';
             } else {
+                // Switch to light mode and pause music
                 document.documentElement.removeAttribute('data-theme');
                 themeToggle.querySelector('i').className = 'fas fa-moon';
+                bgMusic.pause();
+                themeToggle.classList.remove('playing');
             }
+
             localStorage.setItem('theme', theme);
+            localStorage.setItem('music', musicState);
         });
     </script>
 </body>

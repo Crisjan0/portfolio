@@ -3,6 +3,7 @@
     --bg-card: #fafbfc;
     --bg-navbar: rgba(241, 242, 246, 0.88);
     --bg-navbar-mobile: rgba(241, 242, 246, 0.98);
+    --bg-tag: rgba(250, 251, 252, 0.9);
     --surface: rgba(0, 0, 0, 0.03);
     --border: rgba(0, 0, 0, 0.07);
     --text: #1a1c2e;
@@ -23,6 +24,7 @@
     --bg-card: #1a1d29;
     --bg-navbar: rgba(15, 17, 23, 0.88);
     --bg-navbar-mobile: rgba(26, 29, 41, 0.98);
+    --bg-tag: rgba(26, 29, 41, 0.9);
     --surface: rgba(255, 255, 255, 0.05);
     --border: rgba(255, 255, 255, 0.1);
     --text: #e5e7eb;
@@ -669,7 +671,7 @@ body {
     display: inline-block;
     padding: 4px 12px;
     border-radius: 50px;
-    background: rgba(250, 251, 252, 0.9);
+    background: var(--bg-tag);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     font-size: 0.75rem;
