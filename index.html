@@ -329,7 +329,6 @@
         <div class="footer-bg"></div>
         <div class="footer-content">
             <div class="footer-text reveal">
-                <span class="section-label light">Contact</span>
                 <h2 class="section-title light">Let's work <span class="gradient-text">together</span></h2>
                 <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
                 <div class="footer-contact-info">
@@ -364,6 +363,7 @@
         <div class="footer-bottom">
             <p>&copy; 2025 Crisjan Poliquit</p>
         </div>
+        <div class="footer-watermark" aria-hidden="true">CRISJAN</div>
     </footer>
 
     <!-- Section Index (desktop) -->
@@ -473,6 +473,7 @@
             .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
             .filter(item => item.el);
         const indexLinks = [...document.querySelectorAll('.index-link')];
+        let lastActiveIndex = null;
 
         function updateActiveNav() {
             const probe = window.scrollY + window.innerHeight * 0.35;
@@ -490,6 +491,15 @@
             const activeIndex = active
                 ? Math.max(0, indexLinks.findIndex(link => link.getAttribute('href') === activeHash))
                 : 0;
+
+            let risingLink = null;
+            if (lastActiveIndex !== null && lastActiveIndex !== activeIndex) {
+                risingLink = indexLinks[activeIndex];
+                const prevTop = risingLink.getBoundingClientRect().top;
+                risingLink.style.setProperty('--rise-from', (prevTop - 96) + 'px');
+                risingLink.classList.remove('rising');
+            }
+
             indexLinks.forEach((link, i) => {
                 const isActive = i === activeIndex;
                 link.classList.toggle('active', isActive);
@@ -497,6 +507,20 @@
                 if (isActive) link.setAttribute('aria-current', 'location');
                 else link.removeAttribute('aria-current');
             });
+            lastActiveIndex = activeIndex;
+
+            if (risingLink) {
+                void risingLink.offsetWidth;
+                risingLink.classList.add('rising');
+            }
+
+            const sectionIndex = document.getElementById('sectionIndex');
+            const footer = document.querySelector('.footer');
+            if (sectionIndex && footer) {
+                const footerRect = footer.getBoundingClientRect();
+                sectionIndex.classList.toggle('footer-visible', footerRect.top < window.innerHeight - 30);
+                sectionIndex.classList.toggle('at-contact', activeIndex === indexLinks.length - 1);
+            }
         }
 
         let navSpyTicking = false;
