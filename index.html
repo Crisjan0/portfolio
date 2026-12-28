@@ -18,6 +18,7 @@
             <div class="nav-links">
                 <a href="#about" class="nav-link">About</a>
                 <a href="#tech" class="nav-link">Tech Stack</a>
+                <a href="#services" class="nav-link">Services</a>
                 <a href="#work" class="nav-link">Work</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </div>
@@ -26,6 +27,15 @@
             </button>
         </div>
     </nav>
+
+    <!-- Premium Ambient Background -->
+    <div class="bg-scene" aria-hidden="true">
+        <span class="bg-orb bg-orb-1"></span>
+        <span class="bg-orb bg-orb-2"></span>
+        <span class="bg-orb bg-orb-3"></span>
+        <span class="bg-beam"></span>
+        <span class="bg-grid"></span>
+    </div>
 
     <div class="noise"></div>
 
@@ -54,10 +64,6 @@
                         <a href="#contact" class="btn btn-primary">
                             Let's Talk
                             <i class="fas fa-arrow-right btn-icon"></i>
-                        </a>
-                        <a href="#" class="btn btn-ghost">
-                            <i class="fas fa-file-alt"></i>
-                            View Resume
                         </a>
                     </div>
                     <div class="hero-socials">
@@ -99,8 +105,8 @@
                 <div class="about-text">
                     <span class="section-label">About Me</span>
                     <h2 class="section-title">Turning complex problems into <span class="gradient-text">elegant solutions</span></h2>
-                    <p>As a BSIS student and an NC3 Web Development passer, Crisjan builds reliable full-stack applications that work smoothly across different platforms.</p>
-                    <p>He provides solid technical support and creative problem-solving, whether it's upgrading old systems or creating custom solutions tailored to a project's needs.</p>
+                    <p>As a BSIS student and <button type="button" class="cert-link" id="certLink" aria-haspopup="dialog" title="View TESDA Certificate">NC III Web Development</button> passer, I build reliable full-stack applications designed to work smoothly across different platforms.</p>
+                    <p>I specialize in providing technical support, solving problems, and developing creative solutions — whether it's modernizing existing systems or building custom applications tailored to specific project needs</p>
                     <div class="about-stats">
                         <div class="stat">
                             <span class="stat-number" data-target="12">0</span>
@@ -145,7 +151,7 @@
                     </div>
                     <div class="tech-pills">
                         <span class="pill"><i class="fa-brands fa-html5" style="color: #E34F26;"></i> HTML/CSS</span>
-                        <span class="pill"><i class="fa-brands fa-js" style="color: #F7DF1E;"></i> JavaScript</span>
+                        <span class="pill"><i class="fa-brands fa-js" style="color: #EAB308;"></i> JavaScript</span>
                         <span class="pill"><i class="fa-brands fa-react" style="color: #61DAFB;"></i> React</span>
                         <span class="pill"><i class="fa-brands fa-bootstrap" style="color: #7952B3;"></i> Bootstrap</span>
                         <span class="pill"><i class="fa-brands fa-css3-alt" style="color: #06B6D4;"></i> Tailwind CSS</span>
@@ -302,10 +308,18 @@
         <div class="modal-overlay" id="modalOverlay"></div>
         <div class="modal-content">
             <button class="modal-close" id="modalClose">&times;</button>
-            <img class="modal-image" id="modalImage" src="" alt="">
+            <div class="modal-media" id="modalMedia">
+                <img class="modal-image" id="modalImage" src="" alt="">
+            </div>
+            <div class="modal-fallback" id="modalFallback" hidden>
+                <i class="fas fa-certificate"></i>
+                <p>Certificate image not available yet.</p>
+                <span>Save your TESDA certificate as <code>images/nc3.png</code></span>
+            </div>
             <div class="modal-info">
                 <h3 id="modalTitle"></h3>
                 <p id="modalDesc"></p>
+                <span class="modal-zoom-hint" id="modalZoomHint" hidden><i class="fas fa-magnifying-glass-plus"></i> Click the certificate to zoom</span>
             </div>
         </div>
     </div>
@@ -402,6 +416,75 @@
             });
         });
 
+        function getDocTop(el) {
+            let y = 0;
+            while (el) {
+                y += el.offsetTop;
+                el = el.offsetParent;
+            }
+            return y;
+        }
+
+        // === Center-Aligned Smooth Anchor Scrolling ===
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const hash = link.getAttribute('href');
+                e.preventDefault();
+                if (hash === '#') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    history.replaceState(null, '', location.pathname + location.search);
+                    return;
+                }
+                const target = document.querySelector(hash);
+                if (!target) return;
+                // Use layout offsets (ignores reveal transforms) so the section lands centered
+                const docTop = getDocTop(target);
+                const topAligned = hash === '#services' || hash === '#work';
+                let targetTop;
+                if (topAligned) {
+                    const navbar = document.querySelector('.navbar');
+                    const navOffset = (navbar ? navbar.offsetHeight : 72) + 32;
+                    targetTop = docTop - navOffset;
+                } else {
+                    targetTop = docTop - (window.innerHeight - target.offsetHeight) / 2;
+                }
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                window.scrollTo({ top: Math.max(0, Math.min(targetTop, maxScroll)), behavior: 'smooth' });
+                history.replaceState(null, '', hash);
+            });
+        });
+
+        // === Active Nav Indicator (Scroll Spy) ===
+        const navSpyItems = [...document.querySelectorAll('.nav-link')]
+            .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
+            .filter(item => item.el);
+
+        function updateActiveNav() {
+            const probe = window.scrollY + window.innerHeight * 0.35;
+            let active = null;
+            navSpyItems.forEach(item => {
+                if (getDocTop(item.el) <= probe) active = item;
+            });
+            navSpyItems.forEach(item => {
+                const isActive = item === active;
+                item.link.classList.toggle('active', isActive);
+                if (isActive) item.link.setAttribute('aria-current', 'location');
+                else item.link.removeAttribute('aria-current');
+            });
+        }
+
+        let navSpyTicking = false;
+        window.addEventListener('scroll', () => {
+            if (navSpyTicking) return;
+            navSpyTicking = true;
+            requestAnimationFrame(() => {
+                updateActiveNav();
+                navSpyTicking = false;
+            });
+        }, { passive: true });
+        window.addEventListener('resize', updateActiveNav);
+        updateActiveNav();
+
         // === Project Modal ===
         const modal = document.getElementById('projectModal');
         const modalImage = document.getElementById('modalImage');
@@ -409,23 +492,96 @@
         const modalDesc = document.getElementById('modalDesc');
         const modalClose = document.getElementById('modalClose');
         const modalOverlay = document.getElementById('modalOverlay');
+        const modalFallback = document.getElementById('modalFallback');
+        const modalMedia = document.getElementById('modalMedia');
+        const modalZoomHint = document.getElementById('modalZoomHint');
+
+        function openModal() {
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function resetZoom() {
+            modalMedia.classList.remove('zoomed');
+            modalMedia.scrollTop = 0;
+            modalMedia.scrollLeft = 0;
+        }
+
+        modalMedia.addEventListener('click', () => {
+            if (!modal.classList.contains('cert-view') || modalImage.hidden) return;
+            modalMedia.classList.toggle('zoomed');
+            if (modalMedia.classList.contains('zoomed')) {
+                modalMedia.scrollLeft = (modalMedia.scrollWidth - modalMedia.clientWidth) / 2;
+                modalMedia.scrollTop = (modalMedia.scrollHeight - modalMedia.clientHeight) / 2;
+            } else {
+                modalMedia.scrollTop = 0;
+                modalMedia.scrollLeft = 0;
+            }
+        });
 
         document.querySelectorAll('.project-card').forEach(card => {
             card.addEventListener('click', function() {
                 const img = this.querySelector('.project-image img');
                 const title = this.querySelector('.project-info h3');
                 const desc = this.querySelector('.project-info p');
+                modal.classList.remove('cert-view');
+                noteZoomHint(false);
+                resetZoom();
+                modalImage.onerror = null;
+                modalImage.hidden = false;
+                modalFallback.hidden = true;
                 modalImage.src = img.src;
                 modalImage.alt = img.alt;
                 modalTitle.textContent = title.textContent;
                 modalDesc.textContent = desc.textContent;
-                modal.classList.add('open');
-                document.body.style.overflow = 'hidden';
+                openModal();
             });
         });
 
+        function noteZoomHint(show) {
+            modalZoomHint.hidden = !show;
+        }
+
+        // === TESDA Certificate Modal ===
+        const certLink = document.getElementById('certLink');
+        const certSources = [
+            'images/nc3.png',
+            'images/tesda-certificate.png',
+            'images/tesda-certificate.jpg',
+            'images/tesda-certificate.jpeg',
+            'images/tesda-certificate.webp'
+        ];
+        if (certLink) {
+            certLink.addEventListener('click', () => {
+                let certIndex = 0;
+                resetZoom();
+                modal.classList.add('cert-view');
+                modalImage.hidden = false;
+                modalFallback.hidden = true;
+                modalImage.alt = 'TESDA NC III Web Development Certificate';
+                noteZoomHint(true);
+                modalImage.onerror = () => {
+                    certIndex++;
+                    if (certIndex < certSources.length) {
+                        modalImage.src = certSources[certIndex];
+                    } else {
+                        modalImage.onerror = null;
+                        modalImage.hidden = true;
+                        modalFallback.hidden = false;
+                        noteZoomHint(false);
+                    }
+                };
+                modalImage.src = certSources[0];
+                modalTitle.textContent = 'TESDA NC III — Web Development';
+                modalDesc.textContent = 'National Certificate III in Web Development — a TESDA-recognized qualification demonstrating competency in building and maintaining web applications.';
+                openModal();
+            });
+        }
+
         function closeModal() {
-            modal.classList.remove('open');
+            modal.classList.remove('open', 'cert-view');
+            noteZoomHint(false);
+            resetZoom();
             document.body.style.overflow = '';
         }
 
@@ -436,13 +592,34 @@
         });
 
         // === Scroll Reveal ===
+        // Staggered assembly: each child of a section comes together one after another
+        const staggerGroups = [
+            '#about .about-text > *',
+            '#about .about-tech-visual',
+            '#tech .section-header > *',
+            '#tech .tech-group',
+            '#services .section-header > *',
+            '#services .service-card',
+            '#work .section-header > *',
+            '#work .project-card',
+            '.footer-text > *',
+            '.footer-form .form > *'
+        ];
+        staggerGroups.forEach(selector => {
+            document.querySelectorAll(selector).forEach((el, index) => {
+                el.classList.add('reveal-item');
+                el.style.setProperty('--stagger', Math.min(index, 8));
+            });
+        });
+
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
         // === Counter Animation ===
@@ -568,6 +745,7 @@
             localStorage.setItem('theme', theme);
             localStorage.setItem('music', musicState);
         });
+
     </script>
 </body>
 </html>
