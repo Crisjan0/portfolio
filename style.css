@@ -310,12 +310,43 @@ body {
 
 /* ─── Hero ─── */
 .hero {
+    position: relative;
     min-height: 90vh;
     display: flex;
     align-items: center;
     padding: 2rem 0;
 }
+.hero-logo-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.hero-logo-mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(340px, 40vw, 600px);
+    height: auto;
+    opacity: 0.075;
+    filter: grayscale(1);
+    transform: translate(-50%, -50%) rotate(-8deg);
+    animation: heroLogoFloat 12s ease-in-out infinite;
+    will-change: transform;
+    user-select: none;
+}
+[data-theme="dark"] .hero-logo-mark {
+    filter: invert(1) grayscale(1);
+    opacity: 0.06;
+}
+@keyframes heroLogoFloat {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+    50% { transform: translate(-50%, calc(-50% - 12px)) rotate(-4deg) scale(1.03); }
+}
 .hero-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
@@ -1314,6 +1345,10 @@ body {
         gap: 3rem;
         text-align: center;
     }
+    .hero-logo-mark {
+        width: min(82vw, 460px);
+        opacity: 0.06;
+    }
     .hero-visual { order: -1; }
     .float-wrap { display: none; }
     .hero-desc { margin: 0 auto 2rem; }
@@ -1659,6 +1694,9 @@ body {
     }
     .bento-status-dot,
     .bento-cursor {
+        animation: none;
+    }
+    .hero-logo-mark {
         animation: none;
     }
 }
