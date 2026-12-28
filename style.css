@@ -14,7 +14,8 @@
     --surface: #f7f7f5;
     --border: rgba(10, 10, 10, 0.1);
     --text: var(--noir);
-    --text-muted: #5f5f5c;
+    --text-muted: var(--noir);
+    --nav-muted: #5f5f5c;
     --accent-1: var(--noir);
     --accent-2: #404040;
     --accent-3: var(--slate);
@@ -50,6 +51,7 @@
     --border: rgba(255, 255, 255, 0.12);
     --text: #f5f5f2;
     --text-muted: #a3a39e;
+    --nav-muted: #a3a39e;
     --accent-1: #ffffff;
     --accent-2: #c7c7c2;
     --accent-3: #9a9a95;
@@ -251,10 +253,10 @@ body {
     flex: 0 0 auto;
 }
 .nav-logo-text { white-space: nowrap; }
-.accent-dot { color: var(--text-muted); }
+.accent-dot { color: var(--nav-muted); }
 .nav-links { display: flex; gap: 2rem; }
 .nav-link {
-    color: var(--text-muted);
+    color: var(--nav-muted);
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
@@ -592,7 +594,7 @@ body {
 
 /* ─── About ─── */
 .about-text p {
-    color: var(--text-muted);
+    color: var(--text);
     margin-bottom: 1rem;
     font-size: 0.95rem;
 }
@@ -1065,7 +1067,7 @@ body {
     --on-accent: #0a0a0a;
     position: relative;
     background: var(--bg-card);
-    padding: 6rem 2rem 0;
+    padding: 9rem 2rem 0;
     margin-top: 0;
     overflow: hidden;
 }
@@ -1191,21 +1193,32 @@ body {
     z-index: 1;
 }
 .footer-bottom i { color: var(--accent-1); }
-.footer-watermark {
+.footer-brand {
     position: relative;
-    z-index: 0;
-    margin: 2.25rem -0.5rem -0.16em;
-    text-align: center;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-top: 0.75rem;
+    padding-bottom: 2.75rem;
+}
+.footer-brand-mark {
+    flex: 0 0 auto;
+    width: clamp(64px, 8vw, 96px);
+    height: auto;
+    border-radius: 28%;
+    filter: invert(1);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.12);
+}
+.footer-brand-name {
     font-family: 'Space Grotesk', 'Inter', sans-serif;
     font-weight: 700;
-    font-size: clamp(3.6rem, 17vw, 15rem);
-    line-height: 0.78;
-    letter-spacing: -0.05em;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #f7f7f5;
     white-space: nowrap;
-    color: rgba(255, 255, 255, 0.05);
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
-    pointer-events: none;
-    user-select: none;
 }
 
 /* ─── Scroll Reveal ─── */
@@ -1305,7 +1318,7 @@ body {
     letter-spacing: 0.12em;
     line-height: 1.2;
     white-space: nowrap;
-    color: var(--text-muted);
+    color: var(--nav-muted);
     opacity: 0.5;
     transform: translateX(0);
     transition: color 0.35s ease, opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1405,10 +1418,10 @@ body {
     .stat-number { font-size: 1.4rem; }
 
     .footer-content { grid-template-columns: 1fr; gap: 2.25rem; }
-    .footer { padding: 4rem 1.5rem 0; }
+    .footer { padding: 5rem 1.5rem 0; }
     .footer .section-title { font-size: 2.4rem; }
     .footer-bottom { margin-top: 3rem; padding: 1.75rem 0 1.5rem; }
-    .footer-watermark { margin-top: 1.75rem; }
+    .footer-brand { gap: 0.85rem; margin-top: 0.5rem; padding-bottom: 2.25rem; }
 
     .float-wrap { display: none; }
 
