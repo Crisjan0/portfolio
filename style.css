@@ -1018,21 +1018,18 @@ body {
     gap: 0.95rem;
     font-family: 'Space Grotesk', 'Inter', sans-serif;
 }
-/* HOME stays pinned at top-left; the active section rises right below it and gets larger */
-.section-index .index-link[href="#"] {
-    position: fixed;
-    top: 6rem;
-    left: clamp(0.5rem, calc((100vw - 1100px) / 2 - 104px), 3rem);
-}
+/* Active section rises to the top-left and gets larger; passed sections disappear completely */
 .section-index .index-link.active {
     position: fixed;
-    top: calc(6rem + 2.35rem);
-    left: clamp(0.5rem, calc((100vw - 1100px) / 2 - 104px), 3rem);
-    font-size: 1.02rem;
-    letter-spacing: 0.08em;
-}
-.section-index .index-link[href="#"].active {
     top: 6rem;
+    left: clamp(0.5rem, calc((100vw - 1100px) / 2 - 104px), 3rem);
+    font-size: 28px;
+    letter-spacing: 0.05em;
+}
+.section-index .index-link.passed {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 .index-link {
     position: relative;
@@ -1049,19 +1046,8 @@ body {
     transform: translateX(0);
     transition: color 0.35s ease, opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                 font-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                letter-spacing 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.index-link::before {
-    content: '';
-    position: absolute;
-    left: -14px;
-    top: 50%;
-    width: 6px;
-    height: 1.5px;
-    background: var(--text);
-    transform: translateY(-50%) scaleX(0);
-    transform-origin: left;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+                letter-spacing 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.35s ease;
 }
 .index-link:hover {
     color: var(--text);
@@ -1071,10 +1057,7 @@ body {
     color: var(--text);
     opacity: 1;
     font-weight: 700;
-    transform: translateX(8px);
-}
-.index-link.active::before {
-    transform: translateY(-50%) scaleX(1);
+    transform: translateX(0);
 }
 .index-link:focus-visible {
     outline: 2px solid var(--text);

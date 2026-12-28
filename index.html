@@ -487,9 +487,13 @@
                 else item.link.removeAttribute('aria-current');
             });
             const activeHash = active ? active.link.getAttribute('href') : '#';
-            indexLinks.forEach(link => {
-                const isActive = link.getAttribute('href') === activeHash;
+            const activeIndex = active
+                ? Math.max(0, indexLinks.findIndex(link => link.getAttribute('href') === activeHash))
+                : 0;
+            indexLinks.forEach((link, i) => {
+                const isActive = i === activeIndex;
                 link.classList.toggle('active', isActive);
+                link.classList.toggle('passed', i < activeIndex);
                 if (isActive) link.setAttribute('aria-current', 'location');
                 else link.removeAttribute('aria-current');
             });
