@@ -64,20 +64,6 @@
                         <a href="https://github.com/Crisjan0" target="_blank" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
                         <a href="mailto:crisjancastro2@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
                     </div>
-                    <div class="visitor-stats" id="visitorStats">
-                        <div class="visitor-item">
-                            <i class="fas fa-eye"></i>
-                            <span><span id="visitCount">0</span> visits</span>
-                        </div>
-                        <div class="visitor-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span id="visitorLocation">Detecting...</span>
-                        </div>
-                        <div class="visitor-item">
-                            <i class="fas fa-clock"></i>
-                            <span id="visitorTime">--:--</span>
-                        </div>
-                    </div>
                 </div>
                 <div class="hero-visual">
                     <div class="profile-ring">
@@ -379,88 +365,6 @@
             }
         }
         window.addEventListener('DOMContentLoaded', () => typeWriter());
-
-        // === Visitor Stats ===
-        (async function() {
-            // Simple localStorage-based visitor counter
-            let visitCount = parseInt(localStorage.getItem('cj_visit_count') || '0');
-            visitCount++;
-            localStorage.setItem('cj_visit_count', visitCount.toString());
-            document.getElementById('visitCount').textContent = visitCount.toLocaleString();
-
-            // Try browser geolocation first for accuracy
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(async (position) => {
-                    try {
-                        const { latitude, longitude } = position.coords;
-                        const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
-                        const geoData = await geoRes.json();
-                        const city = geoData.address.city || geoData.address.town || geoData.address.municipality || '';
-                        const country = geoData.address.country || '';
-                        document.getElementById('visitorLocation').textContent =
-                            city && country ? `${city}, ${country}` : country || 'Unknown';
-                    } catch {
-                        fallbackIPLocation();
-                    }
-                }, () => {
-                    fallbackIPLocation();
-                });
-            } else {
-                fallbackIPLocation();
-            }
-
-            async function fallbackIPLocation() {
-                try {
-                    const locRes = await fetch('https://ipapi.co/json/');
-                    const locData = await locRes.json();
-                    const city = locData.city || '';
-                    const region = locData.region || '';
-                    const country = locData.country_name || '';
-
-                    let locationText = '';
-                    if (city && country) {
-                        locationText = `${city}, ${country}`;
-                    } else if (region && country) {
-                        locationText = `${region}, ${country}`;
-                    } else {
-                        locationText = country || 'Unknown';
-                    }
-
-                    document.getElementById('visitorLocation').textContent = locationText;
-                } catch {
-                    try {
-                        const locRes2 = await fetch('https://ip-api.com/json/?fields=city,regionName,country');
-                        const locData2 = await locRes2.json();
-                        if (locData2.status === 'success') {
-                            const city = locData2.city || '';
-                            const region = locData2.regionName || '';
-                            const country = locData2.country || '';
-
-                            let locationText = '';
-                            if (city && country) {
-                                locationText = `${city}, ${country}`;
-                            } else if (region && country) {
-                                locationText = `${region}, ${country}`;
-                            } else {
-                                locationText = country || 'Unknown';
-                            }
-
-                            document.getElementById('visitorLocation').textContent = locationText;
-                        } else throw new Error();
-                    } catch {
-                        document.getElementById('visitorLocation').textContent = 'Philippines';
-                    }
-                }
-            }
-
-            function updateTime() {
-                const now = new Date();
-                document.getElementById('visitorTime').textContent =
-                    now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            }
-            updateTime();
-            setInterval(updateTime, 30000);
-        })();
 
         // === Navbar Scroll Effect ===
         const navbar = document.getElementById('navbar');
