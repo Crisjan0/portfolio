@@ -124,14 +124,49 @@
                 </div>
                 <div class="about-tech-visual">
                     <div class="dot-grid"></div>
-                    <div class="tech-orbit">
-                        <div class="orbit-item orbit-item-1"><i class="fab fa-php"></i></div>
-                        <div class="orbit-item orbit-item-2"><i class="fab fa-js"></i></div>
-                        <div class="orbit-item orbit-item-3"><i class="fab fa-laravel"></i></div>
-                        <div class="orbit-item orbit-item-4"><i class="fab fa-react"></i></div>
-                        <div class="orbit-item orbit-item-5"><i class="fas fa-database"></i></div>
-                        <div class="orbit-item orbit-item-6"><i class="fab fa-node-js"></i></div>
-                        <div class="orbit-center"><i class="fas fa-code"></i></div>
+                    <div class="about-bento">
+                        <div class="bento-card bento-main">
+                            <div class="bento-main-top">
+                                <span class="bento-mark"><i class="fas fa-code"></i></span>
+                                <span class="bento-status"><span class="bento-status-dot"></span>Open for projects</span>
+                            </div>
+                            <div class="bento-main-body">
+                                <span class="bento-role">Web Developer</span>
+                                <h3 class="bento-name">Crisjan<span>.dev</span></h3>
+                            </div>
+                            <div class="bento-terminal" aria-hidden="true">
+                                <span class="bento-prompt">$</span> building reliable systems<span class="bento-cursor"></span>
+                            </div>
+                        </div>
+                        <div class="bento-card bento-stack">
+                            <span class="bento-label">Daily Stack</span>
+                            <div class="bento-icons">
+                                <span class="bento-icon" style="--brand: #777BB4;" title="PHP"><i class="fab fa-php"></i></span>
+                                <span class="bento-icon" style="--brand: #EAB308;" title="JavaScript"><i class="fab fa-js"></i></span>
+                                <span class="bento-icon" style="--brand: #FF2D20;" title="Laravel"><i class="fab fa-laravel"></i></span>
+                                <span class="bento-icon" style="--brand: #61DAFB;" title="React"><i class="fab fa-react"></i></span>
+                                <span class="bento-icon" style="--brand: #6366F1;" title="Database"><i class="fas fa-database"></i></span>
+                                <span class="bento-icon" style="--brand: #339933;" title="Node.js"><i class="fab fa-node-js"></i></span>
+                            </div>
+                        </div>
+                        <div class="bento-side">
+                            <div class="bento-card bento-focus">
+                                <span class="bento-label">Focus</span>
+                                <div class="bento-tags">
+                                    <span>Mobile App Development</span>
+                                    <span>Web Development</span>
+                                    <span>Tech Support</span>
+                                </div>
+                            </div>
+                            <div class="bento-card bento-cert">
+                                <span class="bento-cert-icon"><i class="fas fa-certificate"></i></span>
+                                <div>
+                                    <span class="bento-label">Certified</span>
+                                    <strong>TESDA NC III</strong>
+                                    <small>Web Development</small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -645,7 +680,7 @@
         // Staggered assembly: each child of a section comes together one after another
         const staggerGroups = [
             '#about .about-text > *',
-            '#about .about-tech-visual',
+            '#about .bento-card',
             '#tech .section-header > *',
             '#tech .tech-group',
             '#services .section-header > *',
