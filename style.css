@@ -1000,6 +1000,7 @@ body {
     overflow: hidden;
     transition: all 0.3s ease;
 }
+.project-card.is-hidden { display: none; }
 .project-card:hover {
     transform: translateY(-4px);
     border-color: var(--card-hover-border);
@@ -1049,6 +1050,21 @@ body {
     font-size: 0.85rem;
     line-height: 1.6;
 }
+.work-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+.work-toggle {
+    gap: 0.55rem;
+    padding: 0.8rem 1.75rem;
+    letter-spacing: 0.02em;
+}
+.work-toggle i {
+    font-size: 0.75rem;
+    transition: transform 0.3s ease;
+}
+.work-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
 
 /* ─── Footer ─── */
 .footer {
@@ -1359,8 +1375,7 @@ body {
         text-align: center;
     }
     .hero-logo-mark {
-        width: min(82vw, 460px);
-        opacity: 0.06;
+        display: none;
     }
     .hero-visual { order: -1; }
     .float-wrap { display: none; }

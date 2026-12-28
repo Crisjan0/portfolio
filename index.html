@@ -267,7 +267,7 @@
                 <span class="section-label">Portfolio</span>
                 <h2 class="section-title">What I <span class="gradient-text">Build</span></h2>
             </div>
-            <div class="projects-grid">
+            <div class="projects-grid" id="projectsGrid">
                 <div class="project-card">
                     <div class="project-image">
                         <img src="images/hris.png" alt="HRIS System">
@@ -316,7 +316,7 @@
                         <p>Secure platforms to manage student violations, track disciplinary records, and generate detailed reports.</p>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card is-hidden">
                     <div class="project-image">
                         <img src="images/fee.png" alt="Fee Collection">
                         <div class="project-overlay">
@@ -328,7 +328,7 @@
                         <p>Payment tracking platforms with real-time, course-based collection overviews and secure fee recording.</p>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card is-hidden">
                     <div class="project-image">
                         <img src="images/depa.png" alt="Association Management">
                         <div class="project-overlay">
@@ -340,6 +340,12 @@
                         <p>Comprehensive portals for professional organizations to track memberships, publish announcements, and manage documents.</p>
                     </div>
                 </div>
+            </div>
+            <div class="work-actions">
+                <button type="button" class="btn btn-ghost work-toggle" id="workToggle" aria-expanded="false" aria-controls="projectsGrid">
+                    <span class="work-toggle-label">Show All</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
             </div>
         </section>
 
@@ -480,7 +486,7 @@
             return y;
         }
 
-        // === Center-Aligned Smooth Anchor Scrolling ===
+        // === Top-Aligned Smooth Anchor Scrolling ===
         document.querySelectorAll('a[href^="#"]').forEach(link => {
             link.addEventListener('click', (e) => {
                 if (link.classList.contains('index-link')) {
@@ -496,17 +502,11 @@
                 }
                 const target = document.querySelector(hash);
                 if (!target) return;
-                // Use layout offsets (ignores reveal transforms) so the section lands centered
+                // Use layout offsets (ignores reveal transforms) so every section starts at the top under the navbar
                 const docTop = getDocTop(target);
-                const topAligned = hash === '#services' || hash === '#work';
-                let targetTop;
-                if (topAligned) {
-                    const navbar = document.querySelector('.navbar');
-                    const navOffset = (navbar ? navbar.offsetHeight : 72) + 32;
-                    targetTop = docTop - navOffset;
-                } else {
-                    targetTop = docTop - (window.innerHeight - target.offsetHeight) / 2;
-                }
+                const navbar = document.querySelector('.navbar');
+                const navOffset = (navbar ? navbar.offsetHeight : 72) + 32;
+                const targetTop = docTop - navOffset;
                 const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
                 window.scrollTo({ top: Math.max(0, Math.min(targetTop, maxScroll)), behavior: 'smooth' });
                 history.replaceState(null, '', hash);
@@ -579,6 +579,28 @@
         }, { passive: true });
         window.addEventListener('resize', updateActiveNav);
         updateActiveNav();
+
+        // === Show All Projects ===
+        const workToggle = document.getElementById('workToggle');
+        const workCards = [...document.querySelectorAll('#projectsGrid .project-card')];
+        const WORK_VISIBLE = 4;
+        if (workToggle) {
+            if (workCards.length <= WORK_VISIBLE) {
+                workToggle.parentElement.hidden = true;
+            } else {
+                workCards.forEach((card, i) => card.classList.toggle('is-hidden', i >= WORK_VISIBLE));
+                const workLabel = workToggle.querySelector('.work-toggle-label');
+                workToggle.addEventListener('click', () => {
+                    const expanded = workToggle.getAttribute('aria-expanded') === 'true';
+                    const next = !expanded;
+                    workToggle.setAttribute('aria-expanded', String(next));
+                    workCards.forEach((card, i) => {
+                        if (i >= WORK_VISIBLE) card.classList.toggle('is-hidden', !next);
+                    });
+                    if (workLabel) workLabel.textContent = next ? 'Show Less' : 'Show All';
+                });
+            }
+        }
 
         // === Project Modal ===
         const modal = document.getElementById('projectModal');
