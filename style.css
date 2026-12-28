@@ -231,14 +231,27 @@ body {
     justify-content: space-between;
 }
 .nav-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.8rem;
+    font-size: 1.35rem;
     font-weight: 700;
     text-decoration: none;
     color: var(--text);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+    line-height: 1;
 }
-.accent-dot { color: var(--accent-1); }
+.nav-logo-mark {
+    display: block;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--border), 0 4px 10px rgba(0, 0, 0, 0.16);
+    flex: 0 0 auto;
+}
+.nav-logo-text { white-space: nowrap; }
+.accent-dot { color: var(--text-muted); }
 .nav-links { display: flex; gap: 2rem; }
 .nav-link {
     color: var(--text-muted);
