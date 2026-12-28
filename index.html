@@ -366,6 +366,16 @@
         </div>
     </footer>
 
+    <!-- Section Index (desktop) -->
+    <nav class="section-index" id="sectionIndex" aria-label="Section navigation">
+        <a href="#" class="index-link active" aria-current="location">Home</a>
+        <a href="#about" class="index-link">About</a>
+        <a href="#tech" class="index-link">Tech Stack</a>
+        <a href="#services" class="index-link">Services</a>
+        <a href="#work" class="index-link">Work</a>
+        <a href="#contact" class="index-link">Contact</a>
+    </nav>
+
     <script>
         // === Typewriter ===
         const textToType = "Junior Web Developer | Technical Analyst | Problem Solver";
@@ -428,6 +438,10 @@
         // === Center-Aligned Smooth Anchor Scrolling ===
         document.querySelectorAll('a[href^="#"]').forEach(link => {
             link.addEventListener('click', (e) => {
+                if (link.classList.contains('index-link')) {
+                    navLinks.classList.remove('open');
+                    toggle.classList.remove('active');
+                }
                 const hash = link.getAttribute('href');
                 e.preventDefault();
                 if (hash === '#') {
@@ -458,6 +472,7 @@
         const navSpyItems = [...document.querySelectorAll('.nav-link')]
             .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
             .filter(item => item.el);
+        const indexLinks = [...document.querySelectorAll('.index-link')];
 
         function updateActiveNav() {
             const probe = window.scrollY + window.innerHeight * 0.35;
@@ -470,6 +485,13 @@
                 item.link.classList.toggle('active', isActive);
                 if (isActive) item.link.setAttribute('aria-current', 'location');
                 else item.link.removeAttribute('aria-current');
+            });
+            const activeHash = active ? active.link.getAttribute('href') : '#';
+            indexLinks.forEach(link => {
+                const isActive = link.getAttribute('href') === activeHash;
+                link.classList.toggle('active', isActive);
+                if (isActive) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
             });
         }
 
