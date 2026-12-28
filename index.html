@@ -19,14 +19,14 @@
                 <img class="nav-logo-mark" src="images/logo-mark.svg" alt="" width="34" height="34">
                 <span class="nav-logo-text">Crisjan<span class="accent-dot">.dev</span></span>
             </a>
-            <div class="nav-links">
+            <div class="nav-links" id="navLinks">
                 <a href="#about" class="nav-link">About</a>
                 <a href="#tech" class="nav-link">Tech Stack</a>
                 <a href="#services" class="nav-link">Services</a>
                 <a href="#work" class="nav-link">Work</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </div>
-            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -466,15 +466,28 @@
         // === Mobile Nav Toggle ===
         const toggle = document.getElementById('navToggle');
         const navLinks = document.querySelector('.nav-links');
+        const setMenuOpen = (open) => {
+            navLinks.classList.toggle('open', open);
+            toggle.classList.toggle('active', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        };
         toggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-            toggle.classList.toggle('active');
+            setMenuOpen(!navLinks.classList.contains('open'));
         });
         document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-                toggle.classList.remove('active');
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+        document.addEventListener('click', (e) => {
+            if (!navLinks.classList.contains('open')) return;
+            if (navLinks.contains(e.target) || toggle.contains(e.target)) return;
+            setMenuOpen(false);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) setMenuOpen(false);
+        });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768 && navLinks.classList.contains('open')) setMenuOpen(false);
         });
 
         function getDocTop(el) {
