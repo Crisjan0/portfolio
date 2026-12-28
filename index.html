@@ -292,7 +292,7 @@
                         <p>Systems to manage hardware assets, track equipment borrowing, and handle student room assignments efficiently.</p>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card is-hidden">
                     <div class="project-image">
                         <img src="images/inventory.png" alt="POS Inventory">
                         <div class="project-overlay">
@@ -304,7 +304,7 @@
                         <p>Unified platforms to monitor daily transactions, track inventory value, and auto-flag items needing restocking.</p>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card is-hidden">
                     <div class="project-image">
                         <img src="images/osa.png" alt="Student Affairs">
                         <div class="project-overlay">
@@ -583,21 +583,53 @@
         // === Show All Projects ===
         const workToggle = document.getElementById('workToggle');
         const workCards = [...document.querySelectorAll('#projectsGrid .project-card')];
-        const WORK_VISIBLE = 4;
+        const WORK_VISIBLE = 2;
         if (workToggle) {
             if (workCards.length <= WORK_VISIBLE) {
                 workToggle.parentElement.hidden = true;
             } else {
                 workCards.forEach((card, i) => card.classList.toggle('is-hidden', i >= WORK_VISIBLE));
                 const workLabel = workToggle.querySelector('.work-toggle-label');
+                let workAnimating = false;
                 workToggle.addEventListener('click', () => {
+                    if (workAnimating) return;
                     const expanded = workToggle.getAttribute('aria-expanded') === 'true';
                     const next = !expanded;
                     workToggle.setAttribute('aria-expanded', String(next));
-                    workCards.forEach((card, i) => {
-                        if (i >= WORK_VISIBLE) card.classList.toggle('is-hidden', !next);
-                    });
-                    if (workLabel) workLabel.textContent = next ? 'Show Less' : 'Show All';
+                    const syncCards = () => {
+                        workCards.forEach((card, i) => {
+                            if (i >= WORK_VISIBLE) card.classList.toggle('is-hidden', !next);
+                        });
+                        if (workLabel) workLabel.textContent = next ? 'Show Less' : 'Show All';
+                    };
+                    if (next) {
+                        syncCards();
+                        return;
+                    }
+                    // Show Less: scroll to the top of the section first, then hide the extra cards.
+                    // Hiding them first shrinks the page and makes the scroll jump.
+                    const workSection = document.getElementById('work');
+                    if (!workSection) { syncCards(); return; }
+                    const navHeight = document.querySelector('.navbar')?.offsetHeight || 0;
+                    const startY = window.scrollY;
+                    const targetY = Math.max(workSection.getBoundingClientRect().top + startY - navHeight - 16, 0);
+                    const distance = targetY - startY;
+                    if (Math.abs(distance) < 2) { syncCards(); return; }
+                    const duration = Math.min(900, Math.max(500, Math.abs(distance) * 0.6));
+                    const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+                    const startTime = performance.now();
+                    workAnimating = true;
+                    const step = now => {
+                        const p = Math.min((now - startTime) / duration, 1);
+                        window.scrollTo({ top: startY + distance * easeInOutCubic(p), behavior: 'instant' });
+                        if (p < 1) {
+                            requestAnimationFrame(step);
+                        } else {
+                            syncCards();
+                            workAnimating = false;
+                        }
+                    };
+                    requestAnimationFrame(step);
                 });
             }
         }
